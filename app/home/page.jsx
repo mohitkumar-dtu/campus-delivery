@@ -12,7 +12,7 @@ export default function SelectCollege() {
     const colleges = [
         { id: 1, name: "DTU", location: "Main Campus", icon: <School className="w-8 h-8" /> },
         { id: 2, name: "IGDTUW", location: "Kashmere Gate", icon: <University className="w-8 h-8" /> },
-        { id: 3, name: "IIIT", location: "Okhla,Delhi", icon: <GraduationCap className="w-8 h-8" /> },
+        { id: 3, name: "IIITD", location: "Okhla, Delhi", icon: <GraduationCap className="w-8 h-8" /> },
         { id: 4, name: "NSUT", location: "Dwarka", icon: <MapPin className="w-8 h-8" /> },
     ];
 
