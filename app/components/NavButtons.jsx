@@ -1,5 +1,5 @@
 "use client";
-import { ChevronLeft, LogOut, Settings } from "lucide-react";
+import { ChevronLeft, LogOut, ReceiptText, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { clearSession } from "../../lib/auth";
 
@@ -23,7 +23,8 @@ export function LogoutButton({ className = "" }) {
       // and can be changed or removed in Settings.
       clearSession();
       ["campus_cart", "campus_total", "campus_venue", "campus_venue_id"].forEach((k) => localStorage.removeItem(k));
-      sessionStorage.clear();
+      // clearSession() above logs out this tab only; other tabs keep
+      // their own role (customer tab + partner tab can coexist).
     } catch {}
     router.replace("/");
   };
@@ -39,6 +40,15 @@ export function SettingsButton({ className = "" }) {
   return (
     <button type="button" aria-label="Settings" onClick={() => router.push("/settings")} className={`flex items-center gap-2 bg-white text-black px-3 py-2.5 sm:px-4 sm:py-3 rounded-2xl shadow-lg font-black text-xs uppercase tracking-tight ${className}`}>
       <Settings size={16} /> <span className="hidden sm:inline">Settings</span>
+    </button>
+  );
+}
+
+export function OrdersButton({ className = "" }) {
+  const router = useRouter();
+  return (
+    <button type="button" aria-label="My Orders" onClick={() => router.push("/orders")} className={`flex items-center gap-2 bg-white text-black px-3 py-2.5 sm:px-4 sm:py-3 rounded-2xl shadow-lg font-black text-xs uppercase tracking-tight ${className}`}>
+      <ReceiptText size={16} /> <span className="hidden sm:inline">My Orders</span>
     </button>
   );
 }
