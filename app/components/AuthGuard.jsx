@@ -48,11 +48,7 @@ export default function AuthGuard({ children }) {
 
   if (!allowed) {
     return (
-      <div className="min-h-screen bg-[#FFD54F] flex items-center justify-center">
-        <p className="font-black uppercase italic tracking-tight text-gray-900">
-          Checking login…
-        </p>
-      </div>
+      <div className="min-h-screen bg-[#FFD54F]" aria-busy="true" />
     );
   }
   return <>{children}</>;
