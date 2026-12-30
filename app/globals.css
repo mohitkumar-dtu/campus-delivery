@@ -38,6 +38,13 @@ svg {
   max-width: 100%;
 }
 
+/* Photos always fill their frame by cropping, never by stretching:
+   aspect ratio is preserved on every venue/menu/hero image. */
+img {
+  object-fit: cover;
+  object-position: center;
+}
+
 button,
 input,
 textarea,

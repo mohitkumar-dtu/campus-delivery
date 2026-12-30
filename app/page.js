@@ -12,9 +12,11 @@ export default function Home() {
   const [role, setRole] = useState(null)
 
   useEffect(() => {
-    // Already logged in? Skip the login page and go straight in.
+    // ?switch=1 lets a second tab log in with the other role without
+    // disturbing this tab's existing session (sessions are per tab).
+    const params = new URLSearchParams(window.location.search)
     const session = getSession()
-    if (session) {
+    if (session && params.get("switch") !== "1") {
       const profile = getProfile()
       window.location.replace(
         isProfileComplete(profile)
@@ -23,7 +25,7 @@ export default function Home() {
       )
       return
     }
-    const wanted = new URLSearchParams(window.location.search).get("role")
+    const wanted = params.get("role")
     if (wanted === "partner" || wanted === "customer") setRole(wanted)
     const timer = setTimeout(() => setLoading(false), 1100)
     return () => clearTimeout(timer)
@@ -51,7 +53,7 @@ export default function Home() {
         <img
           src="/images/banner.png"
           alt="Campus Delivery"
-          className="w-48 max-w-full sm:w-64 lg:w-72 rounded-2xl shadow-lg"
+          className="block h-auto w-48 max-w-full sm:w-64 lg:w-72 rounded-2xl object-cover object-center shadow-lg"
         />
 
         <h1 className="mt-6 text-2xl lg:text-3xl font-extrabold text-gray-900">
