@@ -114,7 +114,7 @@ export default function VenueMenu() {
                     <Plus size={18} strokeWidth={3} />
                   </motion.button>
                   
-                  <span className={`font-black ${cart[item.id] ? 'text-black' : 'text-gray-200'} text-sm w-6 text-center`}>
+                  <span className={`font-black ${cart[item.id] ? 'text-black' : 'text-gray-400'} text-sm w-6 text-center`}>
                     {cart[item.id] || 0}
                   </span>
 
@@ -122,7 +122,7 @@ export default function VenueMenu() {
                     whileTap={{ scale: 0.8 }}
                     onClick={() => updateCart(item.id, -1)}
                     disabled={!cart[item.id]}
-                    className={`p-2 rounded-xl transition-colors ${cart[item.id] ? 'bg-gray-100 text-black' : 'text-gray-200'}`}
+                    className={`p-2 rounded-xl transition-colors ${cart[item.id] ? 'bg-gray-100 text-black' : 'text-gray-400'}`}
                   >
                     <Minus size={18} strokeWidth={3} />
                   </motion.button>
