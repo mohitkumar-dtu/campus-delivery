@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { User, Phone, Mail, Bike, ArrowRight, MapPin, Clock, Star } from 'lucide-react';
+import { BackButton, LogoutButton } from '../components/NavButtons';
 
 export default function SignupForm() {
     const [formData, setFormData] = useState({
@@ -16,11 +17,7 @@ export default function SignupForm() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        setIsExiting(true);
-        // Simulate navigation delay for the fade-out effect
-        setTimeout(() => {
-            window.location.href = "/home";
-        }, 600);
+        window.location.href = "/home";
     };
 
     const updateField = (field, value) => {
@@ -75,6 +72,7 @@ export default function SignupForm() {
                         transition={{ duration: 0.4, ease: "easeOut" }}
                         className="w-full max-w-md bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] p-8 md:p-10 z-10 border border-white"
                     >
+                        <div className="flex items-center justify-between mb-6"><BackButton fallback="/" /><LogoutButton /></div>
                         <header className="mb-8 text-center">
                             <h2 className="text-2xl font-black text-gray-800 tracking-tight italic">CAMPUS DELIVERY</h2>
                             <div className="h-1 w-12 bg-red-500 mx-auto mt-1 rounded-full" />
