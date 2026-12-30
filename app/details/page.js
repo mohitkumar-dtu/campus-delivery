@@ -60,19 +60,19 @@ export default function DetailsPage() {
 
   return (
     <div className="min-h-screen bg-[#FFD54F] font-sans">
-      <header className="py-4 px-6 flex items-center justify-between sticky top-0 bg-[#FFD54F] z-30">
+      <header className="py-3 px-3 sm:py-4 sm:px-6 flex items-center justify-between gap-2 sticky top-0 bg-[#FFD54F] z-30">
         <BackButton fallback={backTo} />
-        <h1 className="font-black text-2xl uppercase text-[#774f14] italic tracking-tighter">
+        <h1 className="min-w-0 flex-1 text-center font-black text-lg sm:text-2xl uppercase text-[#774f14] leading-tight italic tracking-tighter">
           Drop Location
         </h1>
-        <span className="flex gap-2"><SettingsButton /><LogoutButton /></span>
+        <span className="flex shrink-0 gap-1.5 sm:gap-2"><SettingsButton /><LogoutButton /></span>
       </header>
 
-      <main className="px-4 pb-10 flex justify-center">
+      <main className="px-3 sm:px-4 pb-10 flex justify-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white w-full max-w-xl rounded-[2.5rem] p-6 shadow-xl border border-white"
+          className="bg-white w-full max-w-xl rounded-[2rem] sm:rounded-[2.5rem] p-4 sm:p-6 shadow-xl border border-white"
         >
           {profile && (
             <div className="flex items-center justify-between gap-3 bg-gray-50 rounded-2xl px-4 py-3 mb-6">
@@ -162,7 +162,7 @@ export default function DetailsPage() {
               whileTap={{ scale: 0.97 }}
               onClick={handleContinue}
               disabled={!dropValid}
-              className="w-[70%] mt-6 py-3 rounded-[2.5rem] bg-black text-white font-black text-lg shadow-2xl disabled:opacity-40"
+              className="w-full max-w-sm mt-6 py-3 rounded-[2.5rem] bg-black text-white font-black text-lg shadow-2xl disabled:opacity-40"
             >
               CONTINUE →
             </motion.button>
