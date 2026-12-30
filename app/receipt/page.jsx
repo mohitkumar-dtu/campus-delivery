@@ -3,6 +3,7 @@ import React,{useEffect,useState} from 'react';
 import {motion} from 'framer-motion';
 import {ChevronLeft,Receipt,Info,Bike,MapPin,CheckCircle2} from 'lucide-react';
 import {useRouter} from 'next/navigation';
+import {BackButton,LogoutButton} from '../components/NavButtons';
 const STAGES=['searching','assigned','picking','onway','delivered'];
 const LABEL={searching:'Searching for a captain nearby',assigned:'Captain assigned',picking:'Captain is picking up your order',onway:'On the way to you',delivered:'Delivered. Enjoy!'};
 export default function ReceiptPage(){
@@ -14,12 +15,12 @@ export default function ReceiptPage(){
   advance('searching','assigned',8000,{captain:'Rohan S. (2nd yr, EE)'});
   advance('assigned','picking',16000);advance('picking','onway',26000);advance('onway','delivered',40000);
   return()=>timers.forEach(clearTimeout)},[order?.id]);
- if(!order)return <div className="min-h-screen bg-[#FFD54F] font-sans flex items-center justify-center p-6"><div className="bg-white text-gray-900 rounded-[2.5rem] p-8 shadow-xl text-center"><h1 className="font-black text-3xl uppercase italic tracking-tighter text-gray-900">RECEIPT</h1><p className="text-red-500 font-bold text-xs tracking-widest mt-1">NO ORDER YET</p><button onClick={()=>router.push('/dtu')} className="mt-6 bg-red-600 text-white px-8 py-4 rounded-[1.8rem] font-black text-sm">PLACE AN ORDER</button></div></div>;
+ if(!order)return <div className="min-h-screen bg-[#FFD54F] font-sans flex items-center justify-center p-6"><div className="bg-white text-gray-900 rounded-[2.5rem] p-8 shadow-xl text-center"><h1 className="font-black text-3xl uppercase italic tracking-tighter text-gray-900">RECEIPT</h1><p className="text-red-500 font-bold text-xs tracking-widest mt-1">NO ORDER YET</p><button onClick={()=>router.push('/home')} className="mt-6 bg-red-600 text-white px-8 py-4 rounded-[1.8rem] font-black text-sm">PLACE AN ORDER</button></div></div>;
  const idx=STAGES.indexOf(order.status);
  return <div className="min-h-screen bg-[#FFD54F] font-sans">
   <header className="py-4 px-6 flex items-center justify-between sticky top-0 bg-[#FFD54F] z-30">
-   <button onClick={()=>router.push('/dtu')} className="bg-white text-black p-3 rounded-2xl shadow-lg"><ChevronLeft size={24}/></button>
-   <div className="text-center"><h1 className="font-black text-3xl uppercase italic tracking-tighter text-gray-900">RECEIPT</h1><p className="text-red-500 font-bold text-xs tracking-widest">ORDER #{order.id}</p></div><div className="w-12"/></header>
+   <BackButton fallback="/home"/>
+   <div className="text-center"><h1 className="font-black text-3xl uppercase italic tracking-tighter text-gray-900">RECEIPT</h1><p className="text-red-500 font-bold text-xs tracking-widest">ORDER #{order.id}</p></div><LogoutButton/></header>
   <main className="px-4 pb-10 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-6xl mx-auto">
    <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} className="bg-black text-white rounded-[2.5rem] p-6 shadow-xl">
     {order.status==='searching'&&<div className="w-16 h-16 rounded-full border-4 border-[#FFD54F] animate-ping mb-4"/>}
