@@ -3,6 +3,7 @@ import React,{useEffect,useState} from 'react';
 import {motion} from 'framer-motion';
 import {ChevronLeft,Bike,MapPin,Wallet} from 'lucide-react';
 import {useRouter} from 'next/navigation';
+import {BackButton,LogoutButton} from '../components/NavButtons';
 const LABEL={searching:'New order — please accept',assigned:'Go to the cafe and pick up',picking:'Picking up',onway:'On the way',delivered:'Delivered'};
 export default function CaptainPage(){
  const router=useRouter();const [orders,setOrders]=useState([]);
@@ -11,8 +12,8 @@ export default function CaptainPage(){
  const earnings=orders.filter(o=>o.status==='delivered').length*20;
  return <div className="min-h-screen bg-[#FFD54F] font-sans">
   <header className="py-4 px-6 flex items-center justify-between sticky top-0 bg-[#FFD54F] z-30">
-   <button onClick={()=>router.push('/dtu')} className="bg-white text-black p-3 rounded-2xl shadow-lg"><ChevronLeft size={24}/></button>
-   <div className="text-center"><h1 className="font-black text-3xl uppercase italic tracking-tighter">CAPTAIN</h1><p className="text-red-500 font-bold text-xs tracking-widest">STUDENT DELIVERY DASHBOARD</p></div><div className="w-12"/></header>
+   <BackButton fallback="/"/>
+   <div className="text-center"><h1 className="font-black text-3xl uppercase italic tracking-tighter">CAPTAIN</h1><p className="text-red-500 font-bold text-xs tracking-widest">STUDENT DELIVERY DASHBOARD</p></div><LogoutButton/></header>
   <main className="px-4 pb-10 max-w-6xl mx-auto">
    <div className="bg-black text-white rounded-[2.5rem] p-6 shadow-xl flex items-center justify-between"><div><p className="text-gray-400 text-[10px] font-black tracking-widest uppercase">Demo Earnings</p><p className="text-3xl font-black italic">₹{earnings}</p><p className="text-gray-300 text-sm">Deliver during your free period and earn ₹20 per order.</p></div><Wallet className="text-[#FFD54F]" size={40}/></div>
    <div className="grid md:grid-cols-2 gap-4 mt-4">{orders.slice().reverse().map(o=><motion.div key={o.id} initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} className="bg-white rounded-[2.5rem] p-6 shadow-xl">
