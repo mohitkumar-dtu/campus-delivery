@@ -57,23 +57,23 @@ export default function VenueMenu() {
   return (
     <div className="min-h-screen bg-[#FFD54F] font-sans">
       {/* HEADER */}
-      <header className="p-4 flex items-center justify-between sticky top-0 bg-[#FFD54F] z-30">
+      <header className="p-3 sm:p-4 flex items-center justify-between gap-2 sticky top-0 bg-[#FFD54F] z-30">
 <BackButton fallback={`/${params.college}`} />
-        <div className="text-center">
-          <h1 className="font-black text-3xl uppercase italic tracking-tighter text-gray-900">{venue}</h1>
-          <p className="text-[14px] font-bold text-red-600 tracking-widest uppercase">{menu.tagline}</p>
+        <div className="min-w-0 flex-1 text-center">
+          <h1 className="truncate font-black text-xl sm:text-3xl uppercase italic tracking-tighter text-gray-900">{venue}</h1>
+          <p className="truncate text-[11px] sm:text-[14px] font-bold text-red-600 tracking-wide sm:tracking-widest uppercase">{menu.tagline}</p>
         </div>
-        <span className="flex gap-2"><SettingsButton /><LogoutButton /></span>
+        <span className="flex shrink-0 gap-1.5 sm:gap-2"><SettingsButton /><LogoutButton /></span>
       </header>
 
-      <div className="bg-white m-2 md:mx-6 rounded-t-[3rem] min-h-[calc(100vh-100px)] p-6 pb-32">
+      <div className="bg-white m-2 md:mx-6 rounded-t-[2rem] sm:rounded-t-[3rem] min-h-[calc(100vh-100px)] p-3 sm:p-6 pb-32">
         {/* CATEGORY SELECTOR */}
         <div className="flex gap-3 pl-3 overflow-x-auto pb-6 no-scrollbar">
           {MENU_DATA.categories.map(cat => (
             <button
               key={cat}
               onClick={() => setActiveCat(cat)}
-              className={`px-6 py-3 rounded-2xl font-black text-xs whitespace-nowrap transition-all ${
+              className={`px-4 sm:px-6 py-3 rounded-2xl font-black text-xs whitespace-nowrap transition-all ${
                 activeCat === cat ? 'bg-black text-white scale-105 shadow-xl' : 'bg-gray-100 text-gray-400'
               }`}
             >
@@ -92,10 +92,10 @@ export default function VenueMenu() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="flex items-center gap-4 bg-gray-50 p-4 rounded-[2rem] border border-transparent hover:border-yellow-200 transition-all"
+                className="flex items-center gap-3 sm:gap-4 bg-gray-50 p-3 sm:p-4 min-w-0 rounded-[2rem] border border-transparent hover:border-yellow-200 transition-all"
               >
-                <img src={item.img} alt={item.name} onError={(e)=>{e.currentTarget.src='/Places/canteen.jpeg'}} className="w-24 h-24 rounded-2xl object-cover shadow-md" />
-                <div className="flex-1">
+                <img src={item.img} alt={item.name} onError={(e)=>{e.currentTarget.src='/Places/canteen.jpeg'}} className="h-20 w-20 shrink-0 sm:w-24 sm:h-24 rounded-2xl object-cover shadow-md" />
+                <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1 text-yellow-500 mb-1">
                     <Star size={12} fill="currentColor" />
                     <span className="text-[10px] font-bold">{item.rating}</span>
@@ -140,10 +140,10 @@ export default function VenueMenu() {
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
-            className="fixed bottom-8 w-full md:w-1/2 md:left-1/4 px-4 z-50"
+            className="fixed bottom-4 sm:bottom-8 inset-x-0 w-full md:w-1/2 md:left-1/4 px-4 z-50"
           >
-            <div className="bg-black rounded-[2.5rem] p-4 flex items-center justify-between shadow-2xl border border-white/10">
-              <div className="flex items-center gap-4 pl-4">
+            <div className="bg-black rounded-[2rem] sm:rounded-[2.5rem] p-3 sm:p-4 flex items-center justify-between gap-2 shadow-2xl border border-white/10">
+              <div className="flex min-w-0 items-center gap-2 sm:gap-4 pl-1 sm:pl-4">
                 <div className="relative">
                   <ShoppingBag className="text-white" size={28} />
                   <span className="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-black">
@@ -160,7 +160,7 @@ export default function VenueMenu() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleCheckout}
-                className="bg-red-600 text-white px-8 py-4 rounded-[1.8rem] font-black text-sm tracking-tight hover:bg-red-700 transition-colors"
+                className="bg-red-600 text-white shrink-0 px-4 sm:px-8 py-3 sm:py-4 rounded-[1.8rem] font-black text-xs sm:text-sm tracking-tight hover:bg-red-700 transition-colors"
               >
                 CHECKOUT
               </motion.button>
