@@ -51,7 +51,7 @@ function SettingsForm() {
       );
     }
     if (isSetup || !hadProfile) {
-      const role = getSession()?.role || localStorage.getItem("cd_role") || "customer";
+      const role = getSession()?.role || "customer";
       router.replace(destinationFor(role, profile));
       return;
     }
