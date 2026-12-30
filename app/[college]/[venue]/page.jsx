@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ShoppingBag, Plus, Minus, Star } from 'lucide-react';
 import { useParams, useRouter } from 'next/navigation';
 import { VENUE_MENUS } from '../../../lib/menus';
-import { BackButton, LogoutButton } from '../../components/NavButtons';
+import { BackButton, LogoutButton, SettingsButton } from '../../components/NavButtons';
 
 
 export default function VenueMenu() {
@@ -63,7 +63,7 @@ export default function VenueMenu() {
           <h1 className="font-black text-3xl uppercase italic tracking-tighter text-gray-900">{venue}</h1>
           <p className="text-[14px] font-bold text-red-600 tracking-widest uppercase">{menu.tagline}</p>
         </div>
-        <LogoutButton />
+        <span className="flex gap-2"><SettingsButton /><LogoutButton /></span>
       </header>
 
       <div className="bg-white m-2 md:mx-6 rounded-t-[3rem] min-h-[calc(100vh-100px)] p-6 pb-32">
