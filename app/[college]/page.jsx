@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, ArrowLeft, Utensils, Coffee, Info } from 'lucide-react';
 import { useParams, useRouter } from 'next/navigation';
-import { BackButton, LogoutButton, SettingsButton } from '../components/NavButtons';
+import { BackButton, LogoutButton, OrdersButton, SettingsButton } from '../components/NavButtons';
 
 export default function VenueSelection() {
     const params = useParams();
@@ -19,34 +19,45 @@ export default function VenueSelection() {
         // IGDTUW, Kashmere Gate: small campus - Tiwari Uncle canteen, Nescafe kiosk,
         // Mother Dairy outlet, tuck shops, and the adjacent AUD canteen students use.
         igdtuw: [
-            { id: 'ig-tiwari', name: 'TIWARI UNCLE CANTEEN', type: 'Canteen', img: 'https://assets.collegedunia.com/public/reviewPhotos/711446/inbound8527709674705901080.jpg' },
-            { id: 'ig-nescafe', name: 'NESCAFE KIOSK', type: 'Coffee', img: 'https://newhorizoncollegeofengineering.in/wp-content/uploads/2023/10/Nescafe-Kiosk-2022-2.jpeg' },
-            { id: 'ig-motherdairy', name: 'MOTHER DAIRY', type: 'Dairy', img: 'https://www.foodinfotech.com/wp-content/uploads/2022/11/Mother-Dairy-hikes-full-cream-milk-price-by-Re-1-per-litre.jpg' },
-            { id: 'ig-tuckshop', name: 'TUCK SHOP', type: 'Snacks', img: 'https://img.collegedunia.com/public/reviewPhotos/1106753/IMG-20250311-WA0018(1).jpg' },
-            { id: 'ig-aud', name: 'AUD CANTEEN', type: 'Adjacent Campus', img: 'https://i.ytimg.com/vi/FNe4DtTr52Q/maxresdefault.jpg' },
+            { id: 'ig-tiwari', name: 'TIWARI UNCLE CANTEEN', type: 'Canteen', img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800' },
+            { id: 'ig-nescafe', name: 'NESCAFE KIOSK', type: 'Coffee', img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800' },
+            { id: 'ig-motherdairy', name: 'MOTHER DAIRY', type: 'Dairy', img: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800' },
+            { id: 'ig-tuckshop', name: 'TUCK SHOP', type: 'Snacks', img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800' },
+            { id: 'ig-aud', name: 'AUD CANTEEN', type: 'Adjacent Campus', img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800' },
         ],
         // IIIT Delhi, Okhla: official Facilities/Directory list Cafeteria-CCD (Academic
         // Block), Cafeteria/Juice Corner + Mother Dairy (Student Centre ground floor);
         // students report a 24x7 canteen and a Nescafe booth near the hostels.
         iiitd: [
-            { id: 'iiit-24x7', name: '24X7 CANTEEN', type: 'Open All Night', img: 'https://www.iiitd.ac.in/sites/all/themes/gavias_educar/images/hostel/dinning-2.jpg' },
-            { id: 'iiit-ccd', name: 'CAFETERIA - CCD', type: 'Academic Block', img: 'https://ia.iiitd.ac.in/assets/images/facilities/4.jpg' },
-            { id: 'iiit-nescafe', name: 'NESCAFE BOOTH', type: 'Near Hostels', img: 'https://newhorizoncollegeofengineering.in/wp-content/uploads/2023/10/02.jpg' },
-            { id: 'iiit-motherdairy', name: 'MOTHER DAIRY SHOP', type: 'Student Centre', img: 'https://www.iiitd.ac.in/sites/default/files/images/life/motherdairyshop1.jpg' },
-            { id: 'iiit-juice', name: 'JUICE SHOP', type: 'Student Centre', img: 'https://images.unsplash.com/photo-1610970881699-44a5587cabec?auto=format&fit=crop&w=600' },
+            { id: 'iiit-24x7', name: '24X7 CANTEEN', type: 'Open All Night', img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800' },
+            { id: 'iiit-ccd', name: 'CAFETERIA - CCD', type: 'Academic Block', img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800' },
+            { id: 'iiit-nescafe', name: 'NESCAFE BOOTH', type: 'Near Hostels', img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800' },
+            { id: 'iiit-motherdairy', name: 'MOTHER DAIRY SHOP', type: 'Student Centre', img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800' },
+            { id: 'iiit-juice', name: 'JUICE SHOP', type: 'Student Centre', img: 'https://images.unsplash.com/photo-1610970881699-44a5587cabec?auto=format&fit=crop&w=800' },
         ],
         // NSUT, Dwarka: students name the SC (Student Canteen), Amul student canteen,
         // Mother Dairy, Nescafe outlet, Maggi Point and Juice Junction.
         nsut: [
-            { id: 'nsut-sc', name: 'SC - STUDENT CANTEEN', type: 'Canteen', img: 'https://static.boostmytalent.com/img/univ/nsut-delhi-cafeteria.webp' },
-            { id: 'nsut-amul', name: 'AMUL', type: 'Student Canteen', img: 'https://assets.collegedunia.com/public/reviewPhotos/483747/A6ACC4D4-5BCB-4888-8292-2FAE06176E5A.jpeg' },
-            { id: 'nsut-motherdairy', name: 'MOTHER DAIRY', type: 'Dairy', img: 'https://content.jdmagicbox.com/v2/comp/delhi/y3/011pxx11.xx11.200706201523.k7y3/catalogue/mother-dairy-milk-booth-anuj-vihar-delhi-milk-retailers-lTP3wW6pJL.jpg' },
-            { id: 'nsut-nescafe', name: 'NESCAFE', type: 'Coffee', img: 'https://www.campaignindia.in/media/CIN/20250911051241_Untitled%20design%20(2).jpg' },
-            { id: 'nsut-maggipoint', name: 'MAGGI POINT', type: 'Snacks', img: 'https://www.team-bhp.com/forum/attachments/travelogues/2331601d1686940304t-titli-toothless-home-coming-spiritual-journey-pxl_20220625_015322296.mp.jpg' },
-            { id: 'nsut-juicejunction', name: 'JUICE JUNCTION', type: 'Drinks', img: 'https://img.magicpin.com/232625_store_images_21.jpg' },
+            { id: 'nsut-sc', name: 'SC - STUDENT CANTEEN', type: 'Canteen', img: 'https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=800' },
+            { id: 'nsut-amul', name: 'AMUL', type: 'Student Canteen', img: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=800' },
+            { id: 'nsut-motherdairy', name: 'MOTHER DAIRY', type: 'Dairy', img: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=800' },
+            { id: 'nsut-nescafe', name: 'NESCAFE', type: 'Coffee', img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=801' },
+            { id: 'nsut-maggipoint', name: 'MAGGI POINT', type: 'Snacks', img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800' },
+            { id: 'nsut-juicejunction', name: 'JUICE JUNCTION', type: 'Drinks', img: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800' },
         ],
     };
     COLLEGE_VENUES.iiit = COLLEGE_VENUES.iiitd;
+
+    // Left hero panel: each college's OWN campus photo.
+    // DTU: local campus photo. IGDTUW/IIITD/NSUT: Wikimedia Commons
+    // photos of those campuses (IGIT Workshops, IIITD Campus 2024, Nsit01).
+    const COLLEGE_HERO = {
+        dtu: { photo: '/Places/DTU-OAT.png', badge: 'Premium Campus', tagline: 'Pick a spot, we will find you.' },
+        igdtuw: { photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/IGIT_Workshops.png?width=1200', badge: 'Kashmere Gate Campus', tagline: 'Heritage campus, hot food at your door.' },
+        iiitd: { photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIITD_Campus_2024.jpg?width=1200', badge: 'Okhla Campus', tagline: 'Tech campus, tasty breaks delivered.' },
+        nsut: { photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nsit01.jpg?width=1200', badge: 'Dwarka Campus', tagline: 'Big campus, we bring the food to you.' },
+    };
+    const hero = COLLEGE_HERO[params.college] || COLLEGE_HERO.dtu;
 
     let venues = COLLEGE_VENUES[params.college] || []
 
@@ -94,7 +105,7 @@ export default function VenueSelection() {
                 {/* College Image with Overlay */}
                 <div
                     className="absolute inset-0 opacity-60 bg-cover bg-center bg-no-repeat transition-transform duration-[10s] hover:scale-110"
-                    style={{ backgroundImage: `url('/Places/DTU-OAT.png')` }} 
+                    style={{ backgroundImage: `url('${hero.photo}')`, backgroundSize: 'cover', backgroundPosition: 'center' }} 
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
 
@@ -104,9 +115,9 @@ export default function VenueSelection() {
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ delay: 0.5 }}
                     >
-                        <span className="bg-red-600 px-4 py-1 rounded-full text-xs font-black tracking-widest uppercase">Premium Campus</span>
+                        <span className="bg-red-600 px-4 py-1 rounded-full text-xs font-black tracking-widest uppercase">{hero.badge}</span>
                         <h1 className="text-7xl font-black italic mt-4 tracking-tighter">{collegeName}</h1>
-                        <p className="text-xl font-medium text-gray-300 mt-2">Pick a spot, we will find you.</p>
+                        <p className="text-xl font-medium text-gray-300 mt-2">{hero.tagline}</p>
                     </motion.div>
                 </div>
 
@@ -134,9 +145,9 @@ export default function VenueSelection() {
                     <BackButton fallback="/home" className="p-3 bg-gray-100 hover:bg-gray-200 rounded-2xl transition-colors text-gray-900" />
                     <div className="min-w-0 flex-1 text-center">
                         <h2 className="truncate text-2xl sm:text-3xl font-black text-gray-900 leading-tight tracking-tighter uppercase">{collegeName}</h2>
-                        <p className="text-red-500 font-bold text-xs tracking-widest mt-1 whitespace-nowrap">AVAILABLE VENUES</p>
+                        <p className="text-red-500 font-bold text-[10px] sm:text-xs tracking-normal sm:tracking-widest mt-1 whitespace-nowrap overflow-hidden text-ellipsis">AVAILABLE VENUES</p>
                     </div>
-                    <span className="flex shrink-0 gap-2"><SettingsButton /><LogoutButton /></span>
+                    <span className="flex shrink-0 gap-1.5 sm:gap-2"><OrdersButton className="[&>span]:hidden" /><SettingsButton className="[&>span]:hidden" /><LogoutButton className="[&>span]:hidden" /></span>
                 </header>
 
                 {/* Venue Grid */}
@@ -155,8 +166,8 @@ export default function VenueSelection() {
                                     className="group relative flex flex-col bg-gray-50 rounded-[2rem] overflow-hidden border border-transparent hover:border-red-500 transition-all shadow-sm hover:shadow-xl"
                                 >
                                     {/* Venue Image */}
-                                    <div className="h-24 sm:h-32 w-full overflow-hidden relative">
-                                        <img src={venue.img} alt={venue.name} onError={(e)=>{e.currentTarget.onerror=null;e.currentTarget.src='/Places/canteen.jpeg'}} className="w-full h-full object-top transition-transform duration-500 group-hover:scale-110" />
+                                    <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full shrink-0 overflow-hidden">
+                                        <img src={venue.img} alt={venue.name} onError={(e)=>{e.currentTarget.onerror=null;e.currentTarget.src='https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800'}} className="absolute inset-0 block h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110" />
                                         <div className="absolute top-2 right-2 bg-white/90 backdrop-blur px-2 py-1 rounded-lg text-[10px] font-black text-gray-800">
                                             {venue.type}
                                         </div>
