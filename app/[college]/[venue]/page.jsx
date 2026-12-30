@@ -94,7 +94,7 @@ export default function VenueMenu() {
                 exit={{ opacity: 0, scale: 0.95 }}
                 className="flex items-center gap-3 sm:gap-4 bg-gray-50 p-3 sm:p-4 min-w-0 rounded-[2rem] border border-transparent hover:border-yellow-200 transition-all"
               >
-                <img src={item.img} alt={item.name} onError={(e)=>{e.currentTarget.onerror=null;e.currentTarget.src='https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=300'}} className="block aspect-square h-20 w-20 shrink-0 sm:w-24 sm:h-24 rounded-2xl object-cover object-center shadow-md" />
+                <img src={item.img} alt={item.name} onError={(e)=>{e.currentTarget.onerror=null;e.currentTarget.src='/menu/indian.jpg'}} className="block aspect-square h-20 w-20 shrink-0 sm:w-24 sm:h-24 rounded-2xl object-cover object-center shadow-md" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1 text-yellow-500 mb-1">
                     <Star size={12} fill="currentColor" />
