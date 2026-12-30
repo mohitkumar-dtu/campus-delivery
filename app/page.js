@@ -1,29 +1,13 @@
 "use client"
 import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
-import { useRouter } from "next/navigation"
 import { ArrowRight, Bike, ShoppingBag } from "lucide-react"
 import HomeLoader from "./components/home-loader"
 import SignInButton from "./components/Signbtn"
-import { destinationFor, getProfile, isProfileComplete } from "../lib/profile"
 
 export default function Home() {
-  const router = useRouter()
   const [loading, setLoading] = useState(true)
-  const [role, setRole] = useState("customer")
-
-  const loginAs = (selectedRole) => {
-    setRole(selectedRole)
-    localStorage.setItem("cd_role", selectedRole)
-    // First login only: save name, phone and college once in the profile.
-    // After that, login goes straight to the saved college / captain side.
-    const profile = getProfile()
-    router.push(
-      isProfileComplete(profile)
-        ? destinationFor(selectedRole, profile)
-        : "/settings?setup=1"
-    )
-  }
+  const [role, setRole] = useState(null)
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 3600)
@@ -86,14 +70,13 @@ export default function Home() {
           </div>
 
           <div className="space-y-3">
+            <div className={`w-full rounded-[1.75rem] border-4 bg-white shadow-lg transition ${role === "customer" ? "border-red-500" : "border-transparent hover:border-red-500"}`}>
             <motion.button
               type="button"
-              whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => loginAs("customer")}
-              onMouseEnter={() => setRole("customer")}
-              onFocus={() => setRole("customer")}
-              className="w-full flex items-center gap-4 rounded-[1.75rem] border-4 border-transparent bg-white p-4 text-left shadow-lg transition hover:border-red-500 hover:bg-red-50"
+              onClick={() => setRole(role === "customer" ? null : "customer")}
+              aria-expanded={role === "customer"}
+              className="w-full flex items-center gap-4 p-4 text-left"
             >
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-yellow-400 text-gray-900">
                 <ShoppingBag size={28} strokeWidth={2.5} />
@@ -106,17 +89,25 @@ export default function Home() {
                   Order food from cafes inside your college
                 </span>
               </span>
-              <ArrowRight className="shrink-0 text-red-600" size={24} strokeWidth={3} />
+              <ArrowRight className={`shrink-0 text-red-600 transition-transform ${role === "customer" ? "rotate-90" : ""}`} size={24} strokeWidth={3} />
             </motion.button>
+            {role === "customer" && (
+              <div className="px-4 pb-5 pt-1 text-center">
+                <p className="text-xs font-semibold text-gray-500 mb-3">
+                  Verify your phone number to continue as a customer.
+                </p>
+                <div className="flex justify-center"><SignInButton role="customer" /></div>
+              </div>
+            )}
+            </div>
 
+            <div className={`w-full rounded-[1.75rem] border-4 bg-gray-900 shadow-lg transition ${role === "partner" ? "border-red-500" : "border-transparent hover:border-red-500"}`}>
             <motion.button
               type="button"
-              whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => loginAs("partner")}
-              onMouseEnter={() => setRole("partner")}
-              onFocus={() => setRole("partner")}
-              className="w-full flex items-center gap-4 rounded-[1.75rem] border-4 border-transparent bg-gray-900 p-4 text-left shadow-lg transition hover:border-red-500"
+              onClick={() => setRole(role === "partner" ? null : "partner")}
+              aria-expanded={role === "partner"}
+              className="w-full flex items-center gap-4 p-4 text-left"
             >
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-red-600 text-white">
                 <Bike size={30} strokeWidth={2.5} />
@@ -129,24 +120,19 @@ export default function Home() {
                   Deliver orders on campus and earn per delivery
                 </span>
               </span>
-              <ArrowRight className="shrink-0 text-yellow-400" size={24} strokeWidth={3} />
+              <ArrowRight className={`shrink-0 text-yellow-400 transition-transform ${role === "partner" ? "rotate-90" : ""}`} size={24} strokeWidth={3} />
             </motion.button>
+            {role === "partner" && (
+              <div className="px-4 pb-5 pt-1 text-center">
+                <p className="text-xs font-semibold text-gray-300 mb-3">
+                  Verify your phone number to continue as a delivery partner.
+                </p>
+                <div className="flex justify-center"><SignInButton role="partner" /></div>
+              </div>
+            )}
+            </div>
           </div>
 
-          <div className="flex items-center gap-3" aria-hidden="true">
-            <span className="h-px flex-1 bg-gray-300" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">
-              Or verify with phone
-            </span>
-            <span className="h-px flex-1 bg-gray-300" />
-          </div>
-
-          <div className="flex justify-center">
-            <SignInButton role={role} />
-          </div>
-          <p className="text-center text-xs font-semibold text-gray-500">
-            We will verify you with an OTP.
-          </p>
         </div>
       </motion.div>
 
