@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, Wallet, Truck, Receipt, CheckCircle2, Plus, Minus, Info } from 'lucide-react';
+import { ChevronLeft, Wallet, Truck, Receipt, CheckCircle2, Plus, Minus, Info, ShoppingBag } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { BackButton, LogoutButton, SettingsButton } from '../components/NavButtons';
 import { getProfile } from '../../lib/profile';
@@ -15,20 +15,23 @@ export default function CheckoutPage() {
     const [isProcessing, setIsProcessing] = useState(false);
     const [paymentError, setPaymentError] = useState('');
     const [boost, setBoost] = useState(0);
+    const [loaded, setLoaded] = useState(false);
 
     // 1. FETCH DATA: Pull from localStorage on mount
     useEffect(() => {
         const savedCart = localStorage.getItem('campus_cart');
         if (savedCart) {
-            setCartItems(JSON.parse(savedCart));
-        } else {
-            // Redirect back if cart is empty
-            router.push('/');
+            try { setCartItems(JSON.parse(savedCart)); } catch { setCartItems([]); }
         }
-    }, [router]);
+        setLoaded(true);
+    }, []);
 
-    // 2. LOGIC: Recalculate totals based on current items
-    const deliveryFee = BASE_DELIVERY_FEE + boost;
+    // 2. LOGIC: Recalculate totals based on current items.
+    // An empty cart has no delivery fee and no boost — total is ₹0.
+    const isEmpty = loaded && cartItems.length === 0;
+    const effectiveBoost = isEmpty ? 0 : boost;
+    const baseFee = isEmpty ? 0 : BASE_DELIVERY_FEE;
+    const deliveryFee = baseFee + effectiveBoost;
     const subtotal = cartItems.reduce((acc, item) => acc + (item.price * item.qty), 0);
     const total = subtotal + deliveryFee;
 
@@ -38,13 +41,14 @@ export default function CheckoutPage() {
         ).filter(item => item.qty > 0);
 
         setCartItems(updated);
+        if (updated.length === 0) setBoost(0);
         localStorage.setItem('campus_cart', JSON.stringify(updated));
     };
 
     const placeOrder = (payment = {}) => {
         const details = JSON.parse(localStorage.getItem('delivery_details') || '{}');
         const profile = getProfile() || {};
-        const order = { id: 'CD' + Math.floor(1000 + Math.random()*9000), venue: localStorage.getItem('campus_venue') || 'CAMPUS CAFE', items: cartItems.map(i=>({name:i.name,qty:i.qty,price:i.price})), subtotal, baseFee: BASE_DELIVERY_FEE, boost, fee: deliveryFee, total, boostDue: 0, customer: profile.name || details.name || 'Student', phone: profile.phone || '', college: profile.collegeName || '', drop: [details.drop || details.address, details.landmark].filter(Boolean).join(', ') || 'Campus', status: 'searching', captain: null, at: new Date().toLocaleString(), paymentMethod: payment.method || paymentMethod, paymentStatus: payment.status || 'Paid', paymentId: payment.paymentId || null, razorpayOrderId: payment.razorpayOrderId || null };
+        const order = { id: 'CD' + Math.floor(1000 + Math.random()*9000), venue: localStorage.getItem('campus_venue') || 'CAMPUS CAFE', items: cartItems.map(i=>({name:i.name,qty:i.qty,price:i.price})), subtotal, baseFee, boost: effectiveBoost, fee: deliveryFee, total, boostDue: 0, customer: profile.name || details.name || 'Student', phone: profile.phone || '', college: profile.collegeName || '', drop: [details.drop || details.address, details.landmark].filter(Boolean).join(', ') || 'Campus', status: 'searching', captain: null, at: new Date().toLocaleString(), paymentMethod: payment.method || paymentMethod, paymentStatus: payment.status || 'Paid', paymentId: payment.paymentId || null, razorpayOrderId: payment.razorpayOrderId || null };
         const orders = JSON.parse(localStorage.getItem('cd_orders') || '[]'); orders.push(order);
         localStorage.setItem('cd_orders', JSON.stringify(orders));
         localStorage.setItem('cd_active', order.id);
@@ -62,7 +66,7 @@ export default function CheckoutPage() {
     });
 
     const handlePayNow = async () => {
-        if (isProcessing) return;
+        if (isProcessing || cartItems.length === 0) return;
         setPaymentError('');
         // COD is confirmed immediately. Razorpay orders are only created
         // in the checkout handler below, after payment succeeds and the
@@ -177,6 +181,21 @@ export default function CheckoutPage() {
                         </AnimatePresence>
                     </div>
 
+                    {isEmpty && (
+                        <div className="py-8 text-center">
+                            <ShoppingBag className="mx-auto text-gray-300" size={44} />
+                            <p className="mt-3 font-black uppercase italic tracking-tight text-gray-900">Your cart is empty</p>
+                            <p className="mt-1 text-xs font-semibold text-gray-500">Add something tasty from a campus cafe first.</p>
+                            <button
+                                type="button"
+                                onClick={() => router.push(getProfile()?.college ? `/${getProfile().college}` : '/home')}
+                                className="mt-4 rounded-full bg-black px-6 py-3 text-xs font-black uppercase italic tracking-tight text-white shadow-lg"
+                            >
+                                Browse menu
+                            </button>
+                        </div>
+                    )}
+
                     {/* BILL SUMMARY */}
                     <div className="pt-6 border-t border-dashed border-gray-200 space-y-3">
                         <div className="flex justify-between text-xs font-bold text-gray-400 uppercase tracking-widest">
@@ -185,12 +204,12 @@ export default function CheckoutPage() {
                         </div>
                         <div className="flex justify-between text-xs font-bold text-gray-400 uppercase tracking-widest">
                             <span className="flex items-center gap-1"><Truck size={14} /> Delivery Fee (minimum)</span>
-                            <span>₹{BASE_DELIVERY_FEE}</span>
+                            <span>₹{baseFee}</span>
                         </div>
-                        {boost > 0 && (
+                        {effectiveBoost > 0 && (
                         <div className="flex justify-between text-xs font-bold text-red-600 uppercase tracking-widest">
                             <span>Priority Boost</span>
-                            <span>+₹{boost}</span>
+                            <span>+₹{effectiveBoost}</span>
                         </div>
                         )}
                         <div className="flex justify-between text-2xl font-black text-gray-900 uppercase pt-2 italic">
@@ -200,6 +219,7 @@ export default function CheckoutPage() {
                     </div>
                 </motion.div>
 
+                {!isEmpty && (
                 <div>
                     {/* DELIVERY BOOST SECTION */}
                     <motion.div
@@ -285,6 +305,7 @@ export default function CheckoutPage() {
                         </p>
                     )}
                 </div>
+                )}
             </main>
             {/* SAFETY NOTE */}
             <div className="flex mt-5 items-center justify-center gap-2 text-gray-600 bg-black/5 py-3 rounded-2xl">
