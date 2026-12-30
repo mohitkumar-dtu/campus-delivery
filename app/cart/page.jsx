@@ -2,14 +2,15 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, CreditCard, Wallet, Truck, Receipt, CheckCircle2, Plus, Minus, Info } from 'lucide-react';
+import { ChevronLeft, Wallet, Truck, Receipt, CheckCircle2, Plus, Minus, Info } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 export default function CheckoutPage() {
     const router = useRouter();
     const [cartItems, setCartItems] = useState([]);
-    const [paymentMethod, setPaymentMethod] = useState('UPI');
+    const [paymentMethod, setPaymentMethod] = useState('Razorpay');
     const [isProcessing, setIsProcessing] = useState(false);
+    const [paymentError, setPaymentError] = useState('');
 
     // 1. FETCH DATA: Pull from localStorage on mount
     useEffect(() => {
@@ -36,19 +37,89 @@ export default function CheckoutPage() {
         localStorage.setItem('campus_cart', JSON.stringify(updated));
     };
 
-    const handlePayNow = () => {
+    const placeOrder = (payment = {}) => {
+        const details = JSON.parse(localStorage.getItem('delivery_details') || '{}');
+        const order = { id: 'CD' + Math.floor(1000 + Math.random()*9000), venue: localStorage.getItem('campus_venue') || 'CAMPUS CAFE', items: cartItems.map(i=>({name:i.name,qty:i.qty,price:i.price})), subtotal, fee: deliveryFee, total, customer: details.name || 'Student', drop: [details.address, details.landmark].filter(Boolean).join(', ') || 'Campus', status: 'searching', captain: null, at: new Date().toLocaleString(), paymentMethod: payment.method || paymentMethod, paymentStatus: payment.status || 'Paid', paymentId: payment.paymentId || null, razorpayOrderId: payment.razorpayOrderId || null };
+        const orders = JSON.parse(localStorage.getItem('cd_orders') || '[]'); orders.push(order);
+        localStorage.setItem('cd_orders', JSON.stringify(orders));
+        localStorage.setItem('cd_active', order.id);
+        localStorage.removeItem('campus_cart');
+        router.push('/receipt');
+    };
+
+    const loadRazorpayScript = () => new Promise((resolve) => {
+        if (window.Razorpay) return resolve(true);
+        const script = document.createElement('script');
+        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+        script.onload = () => resolve(true);
+        script.onerror = () => resolve(false);
+        document.body.appendChild(script);
+    });
+
+    const handlePayNow = async () => {
+        setPaymentError('');
+        if (paymentMethod === 'COD') {
+            setIsProcessing(true);
+            setTimeout(() => placeOrder({ method: 'Cash on Delivery', status: 'Pay on delivery' }), 600);
+            return;
+        }
         setIsProcessing(true);
-        // Simulate payment logic
-        setTimeout(() => {
+        try {
+            const res = await fetch('/api/razorpay/order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ amount: total }),
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) throw new Error(data.error || 'Could not start payment');
+
+            if (data.demo) {
+                // No secret configured on the server yet: place a demo order
+                // so the full flow can be tested end to end.
+                setTimeout(() => placeOrder({ method: 'Razorpay (Test)', status: 'Demo payment — secret not configured' }), 800);
+                return;
+            }
+
+            const loaded = await loadRazorpayScript();
+            if (!loaded) throw new Error('Razorpay checkout could not load. Check your connection and try again.');
+
             const details = JSON.parse(localStorage.getItem('delivery_details') || '{}');
-            const order = { id: 'CD' + Math.floor(1000 + Math.random()*9000), venue: localStorage.getItem('campus_venue') || 'CAMPUS CAFE', items: cartItems.map(i=>({name:i.name,qty:i.qty,price:i.price})), subtotal, fee: deliveryFee, total, customer: details.name || 'Student', drop: [details.address, details.landmark].filter(Boolean).join(', ') || 'Campus', status: 'searching', captain: null, at: new Date().toLocaleString() };
-            const orders = JSON.parse(localStorage.getItem('cd_orders') || '[]'); orders.push(order);
-            localStorage.setItem('cd_orders', JSON.stringify(orders));
-            localStorage.setItem('cd_active', order.id);
-            localStorage.removeItem('campus_cart');
-            router.push('/receipt');
-        }, 1200);
-    }; 
+            const checkout = new window.Razorpay({
+                key: data.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_U8ND7pbc21ymQp',
+                amount: data.amount,
+                currency: data.currency || 'INR',
+                name: 'Campus Delivery',
+                description: 'Campus food delivery order',
+                order_id: data.orderId,
+                prefill: { name: details.name || '' },
+                theme: { color: '#FFD54F' },
+                modal: { ondismiss: () => setIsProcessing(false) },
+                handler: async (response) => {
+                    try {
+                        const verifyRes = await fetch('/api/razorpay/verify', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(response),
+                        });
+                        const verify = await verifyRes.json();
+                        if (!verify.verified) throw new Error('Payment verification failed. Please contact support.');
+                        placeOrder({ method: 'Razorpay (Test)', status: 'Paid', paymentId: response.razorpay_payment_id, razorpayOrderId: response.razorpay_order_id });
+                    } catch (err) {
+                        setPaymentError(err.message || 'Payment verification failed.');
+                        setIsProcessing(false);
+                    }
+                },
+            });
+            checkout.on('payment.failed', () => {
+                setPaymentError('Payment failed. Please try again or choose Cash on Delivery.');
+                setIsProcessing(false);
+            });
+            checkout.open();
+        } catch (err) {
+            setPaymentError(err.message || 'Payment could not be started.');
+            setIsProcessing(false);
+        }
+    };
 
     return (
         <div className="min-h-screen bg-[#FFD54F] font-sans">
@@ -126,8 +197,7 @@ export default function CheckoutPage() {
                         <h2 className="font-black text-gray-900 uppercase tracking-tight mb-6">Select Payment</h2>
                         <div className="space-y-3">
                             {[
-                                { id: 'UPI', label: 'UPI (GooglePay / PhonePe)', icon: <Wallet size={20} /> },
-                                { id: 'Card', label: 'Credit / Debit Card', icon: <CreditCard size={20} /> },
+                                { id: 'Razorpay', label: 'Razorpay — UPI / Card / Netbanking (Test)', icon: <Wallet size={20} /> },
                                 { id: 'COD', label: 'Cash on Delivery', icon: <Truck size={20} /> },
                             ].map((method) => (
                                 <label
@@ -174,18 +244,25 @@ export default function CheckoutPage() {
                                     <div className="w-6 h-6 border-4 border-white border-t-transparent rounded-full animate-spin" />
                                     VERIFYING...
                                 </motion.div>
+                            ) : paymentMethod === 'COD' ? (
+                                ` • PLACE ORDER • ₹${total} `
                             ) : (
-                                ` • PAY NOW • `
+                                ` • PAY WITH RAZORPAY • ₹${total} `
                             )}
                         </motion.button>
                     </div>
+                    {paymentError && (
+                        <p className="mt-3 text-center text-xs font-black uppercase tracking-wide text-red-700 bg-red-100 rounded-2xl px-4 py-3">
+                            {paymentError}
+                        </p>
+                    )}
                 </div>
             </main>
             {/* SAFETY NOTE */}
             <div className="flex mt-5 items-center justify-center gap-2 text-gray-600 bg-black/5 py-3 rounded-2xl">
                 <Info size={14} />
                 <p className="text-[10px] font-bold uppercase tracking-widest">
-                    Secure Payment Gateway Active
+                    Secure payments by Razorpay — test mode, no real money is charged
                 </p>
             </div>
         </div>
