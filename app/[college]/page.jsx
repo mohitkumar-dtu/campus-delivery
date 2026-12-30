@@ -53,7 +53,7 @@ export default function VenueSelection() {
         venues = [
             { id: 'canteen', name: 'CANTEEN', type: 'Canteen', img: '/Places/canteen.jpeg' },
             { id: 'bistro', name: 'BISTRO', type: 'Cafe', img: '/Places/bistro.jpeg' },
-            { id: 'dominos', name: 'DOMINOS', type: 'Food Court', img: '/Places/dominos.jpeg' },
+            { id: 'dominos', name: "DOMINO'S", type: 'Food Court', img: '/Places/dominos.jpeg' },
             { id: 'dazzledine', name: 'DAZZLEDINE', type: 'Canteen', img: '/Places/dazzledine.jpeg' },
             { id: 'hims', name: 'HIMS', type: 'Food Court', img: '/Places/hims.jpeg' },
             { id: 'deltech', name: 'DELTECH', type: 'Bakery', img: '/Places/deltech.jpeg' },
@@ -80,7 +80,7 @@ export default function VenueSelection() {
             >
                 {/* College Image with Overlay */}
                 <div
-                    className="absolute inset-0 opacity-60 bg-center transition-transform duration-[10s] hover:scale-110"
+                    className="absolute inset-0 opacity-60 bg-cover bg-center bg-no-repeat transition-transform duration-[10s] hover:scale-110"
                     style={{ backgroundImage: `url('/Places/DTU-OAT.png')` }} 
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
@@ -117,18 +117,18 @@ export default function VenueSelection() {
                 animate={{ opacity: 1, y: 0 }}
                 className="flex-1 bg-white md:rounded-[4rem] m-2 shadow-2xl relative z-20 flex flex-col p-6 md:p-8"
             >
-                <header className="flex items-center justify-between mb-8">
+                <header className="flex items-center justify-between gap-3 mb-8">
                     <BackButton fallback="/home" className="p-3 bg-gray-100 hover:bg-gray-200 rounded-2xl transition-colors text-gray-900" />
-                    <div className="text-center">
-                        <h2 className="text-3xl font-black text-gray-900 leading-none tracking-tighter uppercase">{collegeName}</h2>
+                    <div className="min-w-0 flex-1 text-center">
+                        <h2 className="truncate text-2xl sm:text-3xl font-black text-gray-900 leading-none tracking-tighter uppercase">{collegeName}</h2>
                         <p className="text-red-500 font-bold text-xs tracking-widest mt-1">AVAILABLE VENUES</p>
                     </div>
-                    <span className="flex gap-2"><SettingsButton /><LogoutButton /></span>
+                    <span className="flex shrink-0 gap-2"><SettingsButton /><LogoutButton /></span>
                 </header>
 
                 {/* Venue Grid */}
                 <div className="flex-1 pr-2">
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
                         <AnimatePresence>
                             {!isExiting && venues.map((venue, idx) => (
                                 <motion.button
