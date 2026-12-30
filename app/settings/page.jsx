@@ -51,7 +51,7 @@ function SettingsForm() {
       );
     }
     if (isSetup || !hadProfile) {
-      const role = localStorage.getItem("cd_role") || "customer";
+      const role = getSession()?.role || localStorage.getItem("cd_role") || "customer";
       router.replace(destinationFor(role, profile));
       return;
     }
@@ -92,6 +92,11 @@ function SettingsForm() {
               {isSetup ? "Set up once, order faster" : "Profile details"}
             </h2>
           </div>
+          {isSetup && (
+            <p className="mb-4 rounded-2xl bg-red-50 px-4 py-3 text-xs font-black uppercase tracking-wide text-red-700">
+              Complete your profile to continue.
+            </p>
+          )}
           <p className="text-xs font-semibold text-gray-500 mb-6">
             Your name, phone and college stay saved. On every order you will
             only choose where to drop the food.
