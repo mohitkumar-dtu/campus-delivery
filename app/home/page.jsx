@@ -1,14 +1,21 @@
 "use client";
 import { useRouter } from 'next/navigation';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { University, School, GraduationCap, MapPin, ArrowRight, Check } from 'lucide-react';
-import { BackButton, LogoutButton } from '../components/NavButtons';
+import { BackButton, LogoutButton, SettingsButton } from '../components/NavButtons';
+import { COLLEGES, getProfile, saveProfile } from '../../lib/profile';
 
 export default function SelectCollege() {
     const router = useRouter();
     const [selected, setSelected] = useState(null);
     const [isExiting, setIsExiting] = useState(false);
+
+    useEffect(() => {
+        const profile = getProfile();
+        const saved = COLLEGES.findIndex((c) => c.slug === profile?.college);
+        if (saved >= 0) setSelected(saved + 1);
+    }, []);
 
     const colleges = [
         { id: 1, name: "DTU", location: "Main Campus", icon: <School className="w-8 h-8" /> },
@@ -20,7 +27,12 @@ export default function SelectCollege() {
     const handleContinue = () => {
         if (selected) {
             const selectedCollege = colleges.find(c => c.id === selected);
-            router.push(`/${selectedCollege.name.toLowerCase()}`);
+            const slug = selectedCollege.name.toLowerCase();
+            const profile = getProfile();
+            if (profile?.name && profile?.phone) {
+                saveProfile({ name: profile.name, phone: profile.phone, college: slug });
+            }
+            router.push(`/${slug}`);
         }
     };
 
@@ -60,13 +72,13 @@ export default function SelectCollege() {
                         exit={{ opacity: 0, y: -50, filter: "blur(10px)" }}
                         className="w-full max-w-3xl bg-white/90 backdrop-blur-xl rounded-[3rem] shadow-[0_40px_80px_rgba(0,0,0,0.15)] p-8 z-10 border border-white"
                     >
-                        <div className="flex items-center justify-between mb-6"><BackButton fallback="/" /><LogoutButton /></div>
+                        <div className="flex items-center justify-between mb-6"><BackButton fallback="/" /><span className="flex gap-2"><SettingsButton /><LogoutButton /></span></div>
                         <div className="text-center mb-10">
                             <span className="bg-orange-100 text-orange-600 px-4 py-1 rounded-full text-3xl font-black tracking-widest uppercase">
                                 SELECT COLLEGE
                             </span>
                             {/* <h1 className="text-4xl font-black text-gray-900 mt-4 italic">SELECT COLLEGE</h1> */}
-                            <p className="text-gray-500 font-medium mt-2">Where should we deliver your happiness?</p>
+                            <p className="text-gray-500 font-medium mt-2">Your saved college is selected. Change it here or in Settings.</p>
                         </div>
 
                         {/* COLLEGE GRID */}
