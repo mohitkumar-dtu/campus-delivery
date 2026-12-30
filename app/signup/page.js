@@ -41,7 +41,7 @@ export default function SignupForm() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-[#ecd75c] p-6 font-sans">
+        <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-[#ecd75c] p-3 sm:p-6 font-sans">
 
             {/* 1. Mesh Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-tr from-orange-400/30 via-transparent to-red-500/20 pointer-events-none" />
@@ -70,11 +70,11 @@ export default function SignupForm() {
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 1.1, filter: "blur(10px)" }}
                         transition={{ duration: 0.4, ease: "easeOut" }}
-                        className="w-full max-w-md bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] p-8 md:p-10 z-10 border border-white"
+                        className="w-full max-w-md bg-white rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] p-4 sm:p-8 md:p-10 z-10 border border-white"
                     >
                         <div className="flex items-center justify-between mb-6"><BackButton fallback="/" /><LogoutButton /></div>
                         <header className="mb-8 text-center">
-                            <h2 className="text-2xl font-black text-gray-800 tracking-tight italic">CAMPUS DELIVERY</h2>
+                            <h2 className="text-xl sm:text-2xl font-black text-gray-800 break-words tracking-tight italic">CAMPUS DELIVERY</h2>
                             <div className="h-1 w-12 bg-red-500 mx-auto mt-1 rounded-full" />
                         </header>
 
