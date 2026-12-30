@@ -136,18 +136,18 @@ export default function CheckoutPage() {
     return (
         <div className="min-h-screen bg-[#FFD54F] font-sans">
             {/* HEADER */}
-            <header className="py-4 px-6 flex items-center justify-between sticky top-0 bg-[#FFD54F] z-30">
+            <header className="py-3 px-3 sm:py-4 sm:px-6 flex items-center justify-between gap-2 sticky top-0 bg-[#FFD54F] z-30">
                 <BackButton fallback="/details" />
-                <h1 className="font-black text-2xl uppercase text-[#774f14] italic tracking-tighter">CART & PAYMENT</h1>
-                <span className="flex gap-2"><SettingsButton /><LogoutButton /></span>
+                <h1 className="min-w-0 flex-1 text-center font-black text-lg sm:text-2xl uppercase text-[#774f14] leading-tight italic tracking-tighter">CART & PAYMENT</h1>
+                <span className="flex shrink-0 gap-1.5 sm:gap-2"><SettingsButton /><LogoutButton /></span>
             </header>
 
-            <main className="px-4 grid grid-cols-1 md:grid-cols-2 space-y-2 gap-2">
+            <main className="px-3 sm:px-4 grid grid-cols-1 md:grid-cols-2 space-y-2 gap-2">
 
                 {/* ITEM LIST SECTION */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-                    className="bg-white rounded-[2.5rem] p-6 shadow-xl border border-white"
+                    className="bg-white rounded-[2rem] sm:rounded-[2.5rem] p-4 sm:p-6 shadow-xl border border-white"
                 >
                     <div className="flex items-center gap-2 mb-3 border-b pb-4 border-gray-100">
                         <Receipt className="text-red-500" size={20} />
@@ -162,12 +162,12 @@ export default function CheckoutPage() {
                                     initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, x: -20 }}
                                     className="flex justify-between items-center bg-gray-50/50 p-3 rounded-2xl"
                                 >
-                                    <div className="flex-1">
+                                    <div className="min-w-0 flex-1">
                                         <p className="font-bold text-gray-800 uppercase text-xs">{item.name}</p>
-                                        <p className="text-xs text-red-600 font-black">₹{item.price}</p>
+                                        <p className="text-xs text-red-600 font-black">{item.qty > 1 ? `₹${item.price} x ${item.qty} = ₹${item.price * item.qty}` : `₹${item.price}`}</p>
                                     </div>
 
-                                    <div className="flex items-center gap-3 bg-white px-3 py-2 rounded-xl shadow-sm border border-gray-100">
+                                    <div className="flex shrink-0 items-center gap-2 sm:gap-3 bg-white px-2 sm:px-3 py-2 rounded-xl shadow-sm border border-gray-100">
                                         <button onClick={() => updateQty(item.id, -1)} className="text-gray-400 hover:text-red-500 transition-colors">
                                             <Minus size={14} strokeWidth={3} />
                                         </button>
@@ -198,11 +198,11 @@ export default function CheckoutPage() {
 
                     {/* BILL SUMMARY */}
                     <div className="pt-6 border-t border-dashed border-gray-200 space-y-3">
-                        <div className="flex justify-between text-xs font-bold text-gray-400 uppercase tracking-widest">
+                        <div className="flex justify-between gap-3 text-[11px] sm:text-xs font-bold text-gray-400 uppercase tracking-wide sm:tracking-widest">
                             <span>Subtotal</span>
                             <span>₹{subtotal}</span>
                         </div>
-                        <div className="flex justify-between text-xs font-bold text-gray-400 uppercase tracking-widest">
+                        <div className="flex justify-between gap-3 text-[11px] sm:text-xs font-bold text-gray-400 uppercase tracking-wide sm:tracking-widest">
                             <span className="flex items-center gap-1"><Truck size={14} /> Delivery Fee (minimum)</span>
                             <span>₹{baseFee}</span>
                         </div>
@@ -224,10 +224,10 @@ export default function CheckoutPage() {
                     {/* DELIVERY BOOST SECTION */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
-                        className="bg-black text-white rounded-[2.5rem] p-6 shadow-xl mb-2"
+                        className="bg-black text-white rounded-[2rem] sm:rounded-[2.5rem] p-4 sm:p-6 shadow-xl mb-2"
                     >
                         <h2 className="font-black uppercase tracking-tight">Want it faster?</h2>
-                        <p className="text-gray-300 text-xs mt-1">Delivery is ₹{BASE_DELIVERY_FEE} minimum. Add a priority boost and a captain is more likely to accept quickly. The full boost goes to your captain. You can add more while we search.</p>
+                        <p className="text-gray-300 text-xs mt-1">Delivery is ₹{BASE_DELIVERY_FEE}{' '}minimum. Add a priority boost and a captain is more likely to accept quickly. The full boost goes to your captain. You can add more while we search.</p>
                         <div className="flex flex-wrap gap-2 mt-4">
                             <button onClick={() => setBoost(0)} className={`px-4 py-2 rounded-full font-black text-xs ${boost === 0 ? 'bg-[#FFD54F] text-black' : 'bg-white/10 text-white'}`}>NO BOOST</button>
                             {BOOST_OPTIONS.map((amount) => (
@@ -240,7 +240,7 @@ export default function CheckoutPage() {
                     {/* PAYMENT METHODS SECTION */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-                        className="bg-white rounded-[2.5rem] p-6 shadow-xl border border-white"
+                        className="bg-white rounded-[2rem] sm:rounded-[2.5rem] p-4 sm:p-6 shadow-xl border border-white"
                     >
                         <h2 className="font-black text-gray-900 uppercase tracking-tight mb-6">Select Payment</h2>
                         <div className="space-y-3">
@@ -250,12 +250,12 @@ export default function CheckoutPage() {
                             ].map((method) => (
                                 <label
                                     key={method.id}
-                                    className={`flex items-center justify-between p-4 rounded-2xl cursor-pointer border-2 transition-all ${paymentMethod === method.id
+                                    className={`flex items-center justify-between gap-3 p-3 sm:p-4 rounded-2xl cursor-pointer border-2 transition-all ${paymentMethod === method.id
                                         ? 'border-red-500 bg-red-50 ring-2 ring-red-100'
                                         : 'border-gray-50 bg-gray-50 grayscale opacity-70 hover:grayscale-0 hover:opacity-100'
                                         }`}
                                 >
-                                    <div className="flex items-center gap-3">
+                                    <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                                         <div className={paymentMethod === method.id ? 'text-red-500' : 'text-gray-400'}>
                                             {method.icon}
                                         </div>
@@ -281,7 +281,7 @@ export default function CheckoutPage() {
                             whileTap={{ scale: 0.98 }}
                             onClick={handlePayNow}
                             disabled={isProcessing || cartItems.length === 0}
-                            className={`w-[70%] py-3 mt-4 rounded-[2.5rem] font-black text-lg shadow-2xl transition-all relative overflow-hidden ${isProcessing ? 'bg-green-500' : 'bg-black text-white'
+                            className={`w-full max-w-sm px-3 py-3 mt-4 rounded-[2.5rem] font-black text-sm sm:text-lg shadow-2xl transition-all relative overflow-hidden ${isProcessing ? 'bg-green-500' : 'bg-black text-white'
                                 }`}
                         >
                             {isProcessing ? (
@@ -308,7 +308,7 @@ export default function CheckoutPage() {
                 )}
             </main>
             {/* SAFETY NOTE */}
-            <div className="flex mt-5 items-center justify-center gap-2 text-gray-600 bg-black/5 py-3 rounded-2xl">
+            <div className="flex mx-3 mt-5 items-center justify-center gap-2 px-3 text-center text-gray-600 bg-black/5 py-3 rounded-2xl">
                 <Info size={14} />
                 <p className="text-[10px] font-bold uppercase tracking-widest">
                     Secure payments by Razorpay — test mode, no real money is charged
