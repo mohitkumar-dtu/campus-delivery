@@ -6,6 +6,7 @@ import { ChevronLeft, Wallet, Truck, Receipt, CheckCircle2, Plus, Minus, Info } 
 import { useRouter } from 'next/navigation';
 import { BackButton, LogoutButton, SettingsButton } from '../components/NavButtons';
 import { getProfile } from '../../lib/profile';
+import { BASE_DELIVERY_FEE, BOOST_OPTIONS } from '../../lib/delivery';
 
 export default function CheckoutPage() {
     const router = useRouter();
@@ -13,6 +14,7 @@ export default function CheckoutPage() {
     const [paymentMethod, setPaymentMethod] = useState('Razorpay');
     const [isProcessing, setIsProcessing] = useState(false);
     const [paymentError, setPaymentError] = useState('');
+    const [boost, setBoost] = useState(0);
 
     // 1. FETCH DATA: Pull from localStorage on mount
     useEffect(() => {
@@ -26,7 +28,7 @@ export default function CheckoutPage() {
     }, [router]);
 
     // 2. LOGIC: Recalculate totals based on current items
-    const deliveryFee = 20;
+    const deliveryFee = BASE_DELIVERY_FEE + boost;
     const subtotal = cartItems.reduce((acc, item) => acc + (item.price * item.qty), 0);
     const total = subtotal + deliveryFee;
 
@@ -42,7 +44,7 @@ export default function CheckoutPage() {
     const placeOrder = (payment = {}) => {
         const details = JSON.parse(localStorage.getItem('delivery_details') || '{}');
         const profile = getProfile() || {};
-        const order = { id: 'CD' + Math.floor(1000 + Math.random()*9000), venue: localStorage.getItem('campus_venue') || 'CAMPUS CAFE', items: cartItems.map(i=>({name:i.name,qty:i.qty,price:i.price})), subtotal, fee: deliveryFee, total, customer: profile.name || details.name || 'Student', phone: profile.phone || '', college: profile.collegeName || '', drop: [details.drop || details.address, details.landmark].filter(Boolean).join(', ') || 'Campus', status: 'searching', captain: null, at: new Date().toLocaleString(), paymentMethod: payment.method || paymentMethod, paymentStatus: payment.status || 'Paid', paymentId: payment.paymentId || null, razorpayOrderId: payment.razorpayOrderId || null };
+        const order = { id: 'CD' + Math.floor(1000 + Math.random()*9000), venue: localStorage.getItem('campus_venue') || 'CAMPUS CAFE', items: cartItems.map(i=>({name:i.name,qty:i.qty,price:i.price})), subtotal, baseFee: BASE_DELIVERY_FEE, boost, fee: deliveryFee, total, boostDue: 0, customer: profile.name || details.name || 'Student', phone: profile.phone || '', college: profile.collegeName || '', drop: [details.drop || details.address, details.landmark].filter(Boolean).join(', ') || 'Campus', status: 'searching', captain: null, at: new Date().toLocaleString(), paymentMethod: payment.method || paymentMethod, paymentStatus: payment.status || 'Paid', paymentId: payment.paymentId || null, razorpayOrderId: payment.razorpayOrderId || null };
         const orders = JSON.parse(localStorage.getItem('cd_orders') || '[]'); orders.push(order);
         localStorage.setItem('cd_orders', JSON.stringify(orders));
         localStorage.setItem('cd_active', order.id);
@@ -179,9 +181,15 @@ export default function CheckoutPage() {
                             <span>₹{subtotal}</span>
                         </div>
                         <div className="flex justify-between text-xs font-bold text-gray-400 uppercase tracking-widest">
-                            <span className="flex items-center gap-1"><Truck size={14} /> Delivery Fee</span>
-                            <span>₹{deliveryFee}</span>
+                            <span className="flex items-center gap-1"><Truck size={14} /> Delivery Fee (minimum)</span>
+                            <span>₹{BASE_DELIVERY_FEE}</span>
                         </div>
+                        {boost > 0 && (
+                        <div className="flex justify-between text-xs font-bold text-red-600 uppercase tracking-widest">
+                            <span>Priority Boost</span>
+                            <span>+₹{boost}</span>
+                        </div>
+                        )}
                         <div className="flex justify-between text-2xl font-black text-gray-900 uppercase pt-2 italic">
                             <span>Total Pay</span>
                             <span className="text-red-600 font-black">₹{total}</span>
@@ -190,6 +198,22 @@ export default function CheckoutPage() {
                 </motion.div>
 
                 <div>
+                    {/* DELIVERY BOOST SECTION */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
+                        className="bg-black text-white rounded-[2.5rem] p-6 shadow-xl mb-2"
+                    >
+                        <h2 className="font-black uppercase tracking-tight">Want it faster?</h2>
+                        <p className="text-gray-300 text-xs mt-1">Delivery is ₹{BASE_DELIVERY_FEE} minimum. Add a priority boost and a captain is more likely to accept quickly. The full boost goes to your captain. You can add more while we search.</p>
+                        <div className="flex flex-wrap gap-2 mt-4">
+                            <button onClick={() => setBoost(0)} className={`px-4 py-2 rounded-full font-black text-xs ${boost === 0 ? 'bg-[#FFD54F] text-black' : 'bg-white/10 text-white'}`}>NO BOOST</button>
+                            {BOOST_OPTIONS.map((amount) => (
+                                <button key={amount} onClick={() => setBoost(amount)} className={`px-4 py-2 rounded-full font-black text-xs ${boost === amount ? 'bg-[#FFD54F] text-black' : 'bg-white/10 text-white'}`}>+₹{amount}</button>
+                            ))}
+                        </div>
+                        <p className="text-[#FFD54F] font-black text-xs uppercase tracking-widest mt-4">Captain earns ₹{deliveryFee} on this order</p>
+                    </motion.div>
+
                     {/* PAYMENT METHODS SECTION */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
