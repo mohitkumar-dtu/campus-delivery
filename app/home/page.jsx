@@ -24,16 +24,24 @@ export default function SelectCollege() {
         { id: 4, name: "NSUT", location: "Dwarka", icon: <MapPin className="w-8 h-8" /> },
     ];
 
-    const handleContinue = () => {
-        if (selected) {
-            const selectedCollege = colleges.find(c => c.id === selected);
-            const slug = selectedCollege.name.toLowerCase();
-            const profile = getProfile();
-            if (profile?.name && profile?.phone) {
-                saveProfile({ name: profile.name, phone: profile.phone, college: slug });
-            }
-            router.push(`/${slug}`);
+    const [confirmChange, setConfirmChange] = useState(null);
+    const goToCollege = (slug, save) => {
+        const profile = getProfile();
+        if (save && profile?.name && profile?.phone) {
+            saveProfile({ name: profile.name, phone: profile.phone, college: slug });
         }
+        router.push(`/${slug}`);
+    };
+    const handleContinue = () => {
+        if (!selected) return;
+        const selectedCollege = colleges.find(c => c.id === selected);
+        const slug = selectedCollege.name.toLowerCase();
+        const saved = getProfile()?.college;
+        if (saved && saved !== slug) {
+            setConfirmChange({ slug, name: selectedCollege.name, savedName: (COLLEGES.find(c => c.slug === saved)?.name || saved.toUpperCase()) });
+            return;
+        }
+        goToCollege(slug, true);
     };
 
     return (
@@ -70,11 +78,11 @@ export default function SelectCollege() {
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, y: -50, filter: "blur(10px)" }}
-                        className="w-full max-w-3xl bg-white/90 backdrop-blur-xl rounded-[3rem] shadow-[0_40px_80px_rgba(0,0,0,0.15)] p-8 z-10 border border-white"
+                        className="w-full max-w-3xl bg-white/90 backdrop-blur-xl rounded-[2rem] sm:rounded-[3rem] shadow-[0_40px_80px_rgba(0,0,0,0.15)] p-4 sm:p-8 z-10 border border-white"
                     >
-                        <div className="flex items-center justify-between mb-6"><BackButton fallback="/" /><span className="flex gap-2"><SettingsButton /><LogoutButton /></span></div>
+                        <div className="flex items-center justify-between mb-6"><BackButton fallback="/" /><span className="flex shrink-0 gap-1.5 sm:gap-2"><SettingsButton /><LogoutButton /></span></div>
                         <div className="text-center mb-10">
-                            <span className="bg-orange-100 text-orange-600 px-4 py-1 rounded-full text-3xl font-black tracking-widest uppercase">
+                            <span className="bg-orange-100 text-orange-600 inline-block max-w-full px-4 py-1 rounded-full text-2xl sm:text-3xl font-black tracking-widest uppercase">
                                 SELECT COLLEGE
                             </span>
                             {/* <h1 className="text-4xl font-black text-gray-900 mt-4 italic">SELECT COLLEGE</h1> */}
@@ -121,7 +129,7 @@ export default function SelectCollege() {
                             onClick={handleContinue}
                             whileHover={selected ? { scale: 1.02, backgroundColor: '#dc2626' } : {}}
                             whileTap={selected ? { scale: 0.98 } : {}}
-                            className={`w-full py-4 rounded-[2rem] font-black text-xl flex items-center justify-center gap-3 transition-all shadow-2xl ${selected
+                            className={`w-full py-4 rounded-[2rem] font-black text-base sm:text-xl flex items-center justify-center gap-3 transition-all shadow-2xl ${selected
                                     ? 'bg-red-600 text-white shadow-red-200 cursor-pointer'
                                     : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                                 }`}
@@ -129,6 +137,17 @@ export default function SelectCollege() {
                             FINALIZE SELECTION <ArrowRight size={24} />
                         </motion.button>
 
+                        {confirmChange && (
+                            <div className="mt-4 rounded-3xl bg-red-50 border-2 border-red-200 p-4 text-center">
+                                <p className="font-black text-gray-900 uppercase tracking-tight">Change your saved college?</p>
+                                <p className="text-gray-600 text-sm font-medium mt-1">Your saved college is {confirmChange.savedName}. You selected {confirmChange.name}. Browse {confirmChange.name} without changing your saved college, or make {confirmChange.name} your saved college.</p>
+                                <div className="flex flex-wrap justify-center gap-2 mt-3">
+                                    <button onClick={() => goToCollege(confirmChange.slug, false)} className="bg-black text-white px-4 py-2 rounded-full font-black text-xs uppercase">Just browse {confirmChange.name}</button>
+                                    <button onClick={() => goToCollege(confirmChange.slug, true)} className="bg-red-600 text-white px-4 py-2 rounded-full font-black text-xs uppercase">Save {confirmChange.name} as my college</button>
+                                    <button onClick={() => setConfirmChange(null)} className="bg-gray-200 text-gray-700 px-4 py-2 rounded-full font-black text-xs uppercase">Cancel</button>
+                                </div>
+                            </div>
+                        )}
                         <p className="text-center text-gray-400 text-[10px] font-bold mt-2 tracking-widest uppercase">
                             Not seeing your college? <span className="text-red-500 underline cursor-pointer">Contact Support</span>
                         </p>
