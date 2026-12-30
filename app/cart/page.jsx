@@ -6,7 +6,6 @@ import { ChevronLeft, Wallet, Truck, Receipt, CheckCircle2, Plus, Minus, Info } 
 import { useRouter } from 'next/navigation';
 import { BackButton, LogoutButton, SettingsButton } from '../components/NavButtons';
 import { getProfile } from '../../lib/profile';
-import { isDemoSession } from '../../lib/auth';
 import { BASE_DELIVERY_FEE, BOOST_OPTIONS } from '../../lib/delivery';
 
 export default function CheckoutPage() {
@@ -45,7 +44,7 @@ export default function CheckoutPage() {
     const placeOrder = (payment = {}) => {
         const details = JSON.parse(localStorage.getItem('delivery_details') || '{}');
         const profile = getProfile() || {};
-        const order = { id: 'CD' + Math.floor(1000 + Math.random()*9000), venue: localStorage.getItem('campus_venue') || 'CAMPUS CAFE', items: cartItems.map(i=>({name:i.name,qty:i.qty,price:i.price})), subtotal, baseFee: BASE_DELIVERY_FEE, boost, fee: deliveryFee, total, boostDue: 0, customer: profile.name || details.name || 'Student', phone: profile.phone || '', college: profile.collegeName || '', drop: [details.drop || details.address, details.landmark].filter(Boolean).join(', ') || 'Campus', status: 'searching', captain: null, at: new Date().toLocaleString(), paymentMethod: payment.method || paymentMethod, paymentStatus: payment.status || 'Paid', paymentId: payment.paymentId || null, razorpayOrderId: payment.razorpayOrderId || null, demo: isDemoSession() };
+        const order = { id: 'CD' + Math.floor(1000 + Math.random()*9000), venue: localStorage.getItem('campus_venue') || 'CAMPUS CAFE', items: cartItems.map(i=>({name:i.name,qty:i.qty,price:i.price})), subtotal, baseFee: BASE_DELIVERY_FEE, boost, fee: deliveryFee, total, boostDue: 0, customer: profile.name || details.name || 'Student', phone: profile.phone || '', college: profile.collegeName || '', drop: [details.drop || details.address, details.landmark].filter(Boolean).join(', ') || 'Campus', status: 'searching', captain: null, at: new Date().toLocaleString(), paymentMethod: payment.method || paymentMethod, paymentStatus: payment.status || 'Paid', paymentId: payment.paymentId || null, razorpayOrderId: payment.razorpayOrderId || null };
         const orders = JSON.parse(localStorage.getItem('cd_orders') || '[]'); orders.push(order);
         localStorage.setItem('cd_orders', JSON.stringify(orders));
         localStorage.setItem('cd_active', order.id);
@@ -63,13 +62,11 @@ export default function CheckoutPage() {
     });
 
     const handlePayNow = async () => {
+        if (isProcessing) return;
         setPaymentError('');
-        if (isDemoSession()) {
-            // Demo: never call Razorpay or any API, never charge.
-            setIsProcessing(true);
-            setTimeout(() => placeOrder({ method: 'Demo', status: 'Demo order — no payment taken' }), 600);
-            return;
-        }
+        // COD is confirmed immediately. Razorpay orders are only created
+        // in the checkout handler below, after payment succeeds and the
+        // server verifies its signature — never before the gateway opens.
         if (paymentMethod === 'COD') {
             setIsProcessing(true);
             setTimeout(() => placeOrder({ method: 'Cash on Delivery', status: 'Pay on delivery' }), 600);
@@ -85,11 +82,10 @@ export default function CheckoutPage() {
             const data = await res.json();
             if (!res.ok || !data.success) throw new Error(data.error || 'Could not start payment');
 
-            if (data.demo) {
-                // No secret configured on the server yet: place a demo order
-                // so the full flow can be tested end to end.
-                setTimeout(() => placeOrder({ method: 'Razorpay (Test)', status: 'Demo payment — secret not configured' }), 800);
-                return;
+            if (data.demo || !data.orderId) {
+                // Payment is not configured on the server: do not confirm
+                // an unpaid order. The customer can retry or choose COD.
+                throw new Error('Online payment is not available right now. Your order has not been placed — please try again or choose Cash on Delivery.');
             }
 
             const loaded = await loadRazorpayScript();
@@ -105,7 +101,7 @@ export default function CheckoutPage() {
                 order_id: data.orderId,
                 prefill: { name: profile.name || '', contact: profile.phone || '' },
                 theme: { color: '#FFD54F' },
-                modal: { ondismiss: () => setIsProcessing(false) },
+                modal: { ondismiss: () => { setPaymentError('Payment cancelled. Your order has not been placed.'); setIsProcessing(false); } },
                 handler: async (response) => {
                     try {
                         const verifyRes = await fetch('/api/razorpay/verify', {
@@ -114,7 +110,7 @@ export default function CheckoutPage() {
                             body: JSON.stringify(response),
                         });
                         const verify = await verifyRes.json();
-                        if (!verify.verified) throw new Error('Payment verification failed. Please contact support.');
+                        if (!verifyRes.ok || !verify.verified) throw new Error('Payment verification failed. Your order has not been placed — please contact support.');
                         placeOrder({ method: 'Razorpay (Test)', status: 'Paid', paymentId: response.razorpay_payment_id, razorpayOrderId: response.razorpay_order_id });
                     } catch (err) {
                         setPaymentError(err.message || 'Payment verification failed.');
@@ -123,7 +119,7 @@ export default function CheckoutPage() {
                 },
             });
             checkout.on('payment.failed', () => {
-                setPaymentError('Payment failed. Please try again or choose Cash on Delivery.');
+                setPaymentError('Payment failed. Your order has not been placed — please try again or choose Cash on Delivery.');
                 setIsProcessing(false);
             });
             checkout.open();
