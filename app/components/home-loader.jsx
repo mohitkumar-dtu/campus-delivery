@@ -34,7 +34,7 @@ export default function HomeLoader() {
                     <motion.img
                         src="/images/boy.png"
                         alt="Delivery Boy"
-                        className="w-full h-full object-cover"
+                        className="block w-full h-full object-cover object-center"
                     />
                 </div>
             </motion.div>
