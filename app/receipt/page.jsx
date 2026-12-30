@@ -31,7 +31,7 @@ export default function ReceiptPage(){
    </motion.div>
    <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} className="bg-white text-gray-900 rounded-[2.5rem] p-6 shadow-xl">
     <div className="flex items-center gap-2 mb-3 border-b pb-4 border-gray-200"><Receipt className="text-red-500" size={20}/><h2 className="font-black uppercase tracking-tight">Your Receipt</h2></div>
-    <p className="text-sm text-gray-800 leading-6"><b>Cafe:</b> {order.venue}<br/><b>Customer:</b> {order.customer}<br/><b>Drop:</b> {order.drop}<br/><b>Time:</b> {order.at}</p>
+    <p className="text-sm text-gray-800 leading-6"><b>Cafe:</b> {order.venue}<br/><b>Customer:</b> {order.customer}<br/><b>Drop:</b> {order.drop}<br/><b>Time:</b> {order.at}{order.paymentMethod&&<><br/><b>Payment:</b> {order.paymentMethod} — {order.paymentStatus}</>}{order.paymentId&&<><br/><b>Payment ID:</b> {order.paymentId}</>}</p>
     <div className="border-t border-dashed border-gray-300 my-4"/>{order.items.map((i,x)=><p key={x} className="flex justify-between text-sm py-1 text-gray-900"><span className="font-bold uppercase">{i.name} x{i.qty}</span><span>₹{i.price*i.qty}</span></p>)}
     <div className="border-t border-dashed border-gray-300 my-4"/>
     <p className="flex justify-between text-sm text-gray-700"><span>Subtotal</span><span>₹{order.subtotal}</span></p>
