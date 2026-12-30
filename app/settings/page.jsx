@@ -12,6 +12,7 @@ import {
   isProfileComplete,
   saveProfile,
 } from "../../lib/profile";
+import { getSession } from "../../lib/auth";
 
 function SettingsForm() {
   const router = useRouter();
@@ -25,10 +26,12 @@ function SettingsForm() {
 
   useEffect(() => {
     const profile = getProfile();
+    const session = getSession();
+    if (session?.phone) setPhone(session.phone);
     if (profile) {
       setHadProfile(isProfileComplete(profile));
       setName(profile.name || "");
-      setPhone(profile.phone || "");
+      if (!session?.phone) setPhone(profile.phone || "");
       setCollege(profile.college || "");
     }
   }, []);
