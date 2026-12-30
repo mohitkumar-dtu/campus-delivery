@@ -40,9 +40,14 @@ export default function CheckoutPage() {
         setIsProcessing(true);
         // Simulate payment logic
         setTimeout(() => {
-            localStorage.removeItem('campus_cart'); // Clear cart after success
+            const details = JSON.parse(localStorage.getItem('delivery_details') || '{}');
+            const order = { id: 'CD' + Math.floor(1000 + Math.random()*9000), venue: localStorage.getItem('campus_venue') || 'CAMPUS CAFE', items: cartItems.map(i=>({name:i.name,qty:i.qty,price:i.price})), subtotal, fee: deliveryFee, total, customer: details.name || 'Student', drop: [details.address, details.landmark].filter(Boolean).join(', ') || 'Campus', status: 'searching', captain: null, at: new Date().toLocaleString() };
+            const orders = JSON.parse(localStorage.getItem('cd_orders') || '[]'); orders.push(order);
+            localStorage.setItem('cd_orders', JSON.stringify(orders));
+            localStorage.setItem('cd_active', order.id);
+            localStorage.removeItem('campus_cart');
             router.push('/receipt');
-        }, 2000);
+        }, 1200);
     }; 
 
     return (
