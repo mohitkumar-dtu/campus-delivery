@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, ArrowLeft, Utensils, Coffee, Info } from 'lucide-react';
 import { useParams, useRouter } from 'next/navigation';
-import { BackButton, LogoutButton } from '../components/NavButtons';
+import { BackButton, LogoutButton, SettingsButton } from '../components/NavButtons';
 
 export default function VenueSelection() {
     const params = useParams();
@@ -123,7 +123,7 @@ export default function VenueSelection() {
                         <h2 className="text-3xl font-black text-gray-900 leading-none tracking-tighter uppercase">{collegeName}</h2>
                         <p className="text-red-500 font-bold text-xs tracking-widest mt-1">AVAILABLE VENUES</p>
                     </div>
-                    <LogoutButton />
+                    <span className="flex gap-2"><SettingsButton /><LogoutButton /></span>
                 </header>
 
                 {/* Venue Grid */}
