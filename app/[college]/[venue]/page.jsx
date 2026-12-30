@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ShoppingBag, Plus, Minus, Star } from 'lucide-react';
 import { useParams, useRouter } from 'next/navigation';
 import { VENUE_MENUS } from '../../../lib/menus';
+import { BackButton, LogoutButton } from '../../components/NavButtons';
 
 
 export default function VenueMenu() {
@@ -35,7 +36,7 @@ export default function VenueMenu() {
   const handleCheckout = () => {
     if (totalItems > 0) {
       localStorage.setItem('campus_cart', JSON.stringify(cartDetails));
-      localStorage.setItem('campus_total', totalPrice.toString()); localStorage.setItem('campus_venue', venue);
+      localStorage.setItem('campus_total', totalPrice.toString()); localStorage.setItem('campus_venue', venue); localStorage.setItem('campus_college', params.college); localStorage.setItem('campus_venue_id', params.venue);
       router.push('/details');
     }
   };
@@ -57,14 +58,12 @@ export default function VenueMenu() {
     <div className="min-h-screen bg-[#FFD54F] font-sans">
       {/* HEADER */}
       <header className="p-4 flex items-center justify-between sticky top-0 bg-[#FFD54F] z-30">
-        <button onClick={() => router.back()} className="bg-white p-3 text-gray-500 rounded-2xl shadow-lg">
-          <ChevronLeft size={24} />
-        </button>
+<BackButton fallback={`/${params.college}`} />
         <div className="text-center">
           <h1 className="font-black text-3xl uppercase italic tracking-tighter text-gray-900">{venue}</h1>
           <p className="text-[14px] font-bold text-red-600 tracking-widest uppercase">{menu.tagline}</p>
         </div>
-        <div className="w-12" />
+        <LogoutButton />
       </header>
 
       <div className="bg-white m-2 md:mx-6 rounded-t-[3rem] min-h-[calc(100vh-100px)] p-6 pb-32">
