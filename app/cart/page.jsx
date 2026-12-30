@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, Wallet, Truck, Receipt, CheckCircle2, Plus, Minus, Info } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { BackButton, LogoutButton } from '../components/NavButtons';
 
 export default function CheckoutPage() {
     const router = useRouter();
@@ -125,11 +126,9 @@ export default function CheckoutPage() {
         <div className="min-h-screen bg-[#FFD54F] font-sans">
             {/* HEADER */}
             <header className="py-4 px-6 flex items-center justify-between sticky top-0 bg-[#FFD54F] z-30">
-                <button onClick={() => router.back()} className="bg-white text-black p-3 rounded-2xl shadow-lg">
-                    <ChevronLeft size={24} />
-                </button>
+                <BackButton fallback="/details" />
                 <h1 className="font-black text-2xl uppercase text-[#774f14] italic tracking-tighter">CART & PAYMENT</h1>
-                <div className="w-12" />
+                <LogoutButton />
             </header>
 
             <main className="px-4 grid grid-cols-1 md:grid-cols-2 space-y-2 gap-2">
