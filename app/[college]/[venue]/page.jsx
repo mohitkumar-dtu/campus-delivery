@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ShoppingBag, Plus, Minus, Star } from 'lucide-react';
 import { useParams, useRouter } from 'next/navigation';
 import { VENUE_MENUS } from '../../../lib/menus';
-import { BackButton, LogoutButton, SettingsButton } from '../../components/NavButtons';
+import { BackButton, LogoutButton, OrdersButton, SettingsButton } from '../../components/NavButtons';
 
 
 export default function VenueMenu() {
@@ -63,7 +63,7 @@ export default function VenueMenu() {
           <h1 className="truncate font-black text-xl sm:text-3xl uppercase italic tracking-tighter text-gray-900">{venue}</h1>
           <p className="truncate text-[11px] sm:text-[14px] font-bold text-red-600 tracking-wide sm:tracking-widest uppercase">{menu.tagline}</p>
         </div>
-        <span className="flex shrink-0 gap-1.5 sm:gap-2"><SettingsButton /><LogoutButton /></span>
+        <span className="flex shrink-0 gap-1.5 sm:gap-2"><OrdersButton className="[&>span]:hidden" /><SettingsButton className="[&>span]:hidden" /><LogoutButton className="[&>span]:hidden" /></span>
       </header>
 
       <div className="bg-white m-2 md:mx-6 rounded-t-[2rem] sm:rounded-t-[3rem] min-h-[calc(100vh-100px)] p-3 sm:p-6 pb-32">
@@ -94,7 +94,7 @@ export default function VenueMenu() {
                 exit={{ opacity: 0, scale: 0.95 }}
                 className="flex items-center gap-3 sm:gap-4 bg-gray-50 p-3 sm:p-4 min-w-0 rounded-[2rem] border border-transparent hover:border-yellow-200 transition-all"
               >
-                <img src={item.img} alt={item.name} onError={(e)=>{e.currentTarget.src='/Places/canteen.jpeg'}} className="h-20 w-20 shrink-0 sm:w-24 sm:h-24 rounded-2xl object-cover shadow-md" />
+                <img src={item.img} alt={item.name} onError={(e)=>{e.currentTarget.onerror=null;e.currentTarget.src='https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=300'}} className="block aspect-square h-20 w-20 shrink-0 sm:w-24 sm:h-24 rounded-2xl object-cover object-center shadow-md" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1 text-yellow-500 mb-1">
                     <Star size={12} fill="currentColor" />
