@@ -4,23 +4,28 @@ import { motion } from "framer-motion"
 import { ArrowRight, Bike, ShoppingBag } from "lucide-react"
 import HomeLoader from "./components/home-loader"
 import SignInButton from "./components/Signbtn"
-import { saveDemoSession } from "../lib/auth"
-import { saveDemoProfile } from "../lib/profile"
+import { getSession } from "../lib/auth"
+import { destinationFor, getProfile, isProfileComplete } from "../lib/profile"
 
 export default function Home() {
   const [loading, setLoading] = useState(true)
   const [role, setRole] = useState(null)
 
   useEffect(() => {
+    // Already logged in? Skip the login page and go straight in.
+    const session = getSession()
+    if (session) {
+      const profile = getProfile()
+      window.location.replace(
+        isProfileComplete(profile)
+          ? destinationFor(session.role, profile)
+          : "/settings?setup=1"
+      )
+      return
+    }
     const timer = setTimeout(() => setLoading(false), 1100)
     return () => clearTimeout(timer)
   }, [])
-
-  const startDemo = (demoRole) => {
-    saveDemoSession(demoRole)
-    saveDemoProfile()
-    window.location.href = demoRole === "partner" ? "/captain" : "/home"
-  }
 
   return (
   <>
@@ -139,31 +144,6 @@ export default function Home() {
               </div>
             )}
             </div>
-          </div>
-
-          <div className="text-center pt-1">
-            <p className="text-xs font-bold uppercase tracking-widest text-gray-500">
-              Just exploring? No OTP needed
-            </p>
-            <div className="mt-3 flex flex-wrap justify-center gap-2">
-              <button
-                type="button"
-                onClick={() => startDemo("customer")}
-                className="rounded-full bg-yellow-400 px-5 py-3 text-xs font-black uppercase italic tracking-tight text-gray-900 shadow-lg transition hover:bg-yellow-300"
-              >
-                Try Demo as Customer
-              </button>
-              <button
-                type="button"
-                onClick={() => startDemo("partner")}
-                className="rounded-full bg-gray-900 px-5 py-3 text-xs font-black uppercase italic tracking-tight text-white shadow-lg transition hover:bg-gray-800"
-              >
-                Try Demo as Delivery Partner
-              </button>
-            </div>
-            <p className="mt-2 text-[11px] font-semibold text-gray-500">
-              Demo mode uses sample data on this device only. No real orders or payments.
-            </p>
           </div>
 
         </div>
