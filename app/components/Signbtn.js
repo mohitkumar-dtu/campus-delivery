@@ -1,7 +1,7 @@
 "use client"
 import { useEffect } from "react"
 
-export default function SignInButton() {
+export default function SignInButton({ destination = "/home", role = "customer" }) {
   useEffect(() => {
     // 🔹 load script
     const script = document.createElement("script")
@@ -21,7 +21,8 @@ export default function SignInButton() {
         .then(res => res.json())
         .then(data => {
           if (data.success) {
-            window.location.href = "/home"
+            localStorage.setItem("cd_role", role)
+            window.location.href = destination
           }
         })
     }
@@ -29,7 +30,7 @@ export default function SignInButton() {
     return () => {
       window.phoneEmailListener = null
     }
-  }, [])
+  }, [destination, role])
 
   return (
     <div
