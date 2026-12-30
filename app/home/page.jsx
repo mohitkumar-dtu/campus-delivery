@@ -3,7 +3,7 @@ import { useRouter } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { University, School, GraduationCap, MapPin, ArrowRight, Check } from 'lucide-react';
-import { BackButton, LogoutButton, SettingsButton } from '../components/NavButtons';
+import { BackButton, LogoutButton, OrdersButton, SettingsButton } from '../components/NavButtons';
 import { COLLEGES, getProfile, saveProfile } from '../../lib/profile';
 
 export default function SelectCollege() {
@@ -80,7 +80,7 @@ export default function SelectCollege() {
                         exit={{ opacity: 0, y: -50, filter: "blur(10px)" }}
                         className="w-full max-w-3xl bg-white/90 backdrop-blur-xl rounded-[2rem] sm:rounded-[3rem] shadow-[0_40px_80px_rgba(0,0,0,0.15)] p-4 sm:p-8 z-10 border border-white"
                     >
-                        <div className="flex items-center justify-between mb-6"><BackButton fallback="/" /><span className="flex shrink-0 gap-1.5 sm:gap-2"><SettingsButton /><LogoutButton /></span></div>
+                        <div className="flex items-center justify-between mb-6"><BackButton fallback="/" /><span className="flex shrink-0 gap-1.5 sm:gap-2"><OrdersButton /><SettingsButton /><LogoutButton /></span></div>
                         <div className="text-center mb-10">
                             <span className="bg-orange-100 text-orange-600 inline-block max-w-full px-4 py-1 rounded-full text-2xl sm:text-3xl font-black tracking-widest uppercase">
                                 SELECT COLLEGE
@@ -144,7 +144,7 @@ export default function SelectCollege() {
                                 <div className="flex flex-wrap justify-center gap-2 mt-3">
                                     <button onClick={() => goToCollege(confirmChange.slug, false)} className="bg-black text-white px-4 py-2 rounded-full font-black text-xs uppercase">Just browse {confirmChange.name}</button>
                                     <button onClick={() => goToCollege(confirmChange.slug, true)} className="bg-red-600 text-white px-4 py-2 rounded-full font-black text-xs uppercase">Save {confirmChange.name} as my college</button>
-                                    <button onClick={() => setConfirmChange(null)} className="bg-gray-200 text-gray-700 px-4 py-2 rounded-full font-black text-xs uppercase">Cancel</button>
+                                    <button onClick={() => { const savedIdx = COLLEGES.findIndex((c) => c.slug === getProfile()?.college); if (savedIdx >= 0) setSelected(savedIdx + 1); setConfirmChange(null); }} className="bg-gray-200 text-gray-700 px-4 py-2 rounded-full font-black text-xs uppercase">Cancel</button>
                                 </div>
                             </div>
                         )}
