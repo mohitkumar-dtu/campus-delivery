@@ -12,6 +12,7 @@ export default function VenueSelection() {
     const collegeName = params.college?.toUpperCase() || "CAMPUS";
 
     const [isExiting, setIsExiting] = useState(false);
+    const KNOWN_COLLEGES = ['dtu', 'igdtuw', 'iiitd', 'nsut'];
 
     const COLLEGE_VENUES = {
         // Researched per campus (student reviews + official pages), not copied from DTU.
@@ -69,6 +70,18 @@ export default function VenueSelection() {
         router.push(`/${params.college}/${venueId}`);
     };
 
+    if (!KNOWN_COLLEGES.includes(params.college)) {
+        return (
+            <div className="min-h-screen bg-[#FFD54F] font-sans flex items-center justify-center p-6">
+                <div className="bg-white rounded-[2.5rem] p-8 shadow-xl text-center max-w-md">
+                    <h1 className="font-black text-3xl uppercase italic tracking-tighter leading-tight text-gray-900">Page not found</h1>
+                    <p className="text-gray-500 text-sm font-semibold mt-2">This campus page does not exist. Pick your college to continue.</p>
+                    <button onClick={() => router.push('/home')} className="mt-6 bg-red-600 text-white px-8 py-4 rounded-[1.8rem] font-black text-sm uppercase">Choose college</button>
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div className="min-h-screen flex flex-col md:flex-row bg-[#FFD54F] overflow-hidden font-sans">
 
@@ -115,20 +128,20 @@ export default function VenueSelection() {
             <motion.div
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex-1 bg-white md:rounded-[4rem] m-2 shadow-2xl relative z-20 flex flex-col p-6 md:p-8"
+                className="flex-1 bg-white md:rounded-[4rem] m-2 shadow-2xl relative z-20 flex flex-col p-4 sm:p-6 md:p-8 min-w-0"
             >
-                <header className="flex items-center justify-between gap-3 mb-8">
+                <header className="flex items-center justify-between gap-2 sm:gap-3 mb-6 sm:mb-8">
                     <BackButton fallback="/home" className="p-3 bg-gray-100 hover:bg-gray-200 rounded-2xl transition-colors text-gray-900" />
                     <div className="min-w-0 flex-1 text-center">
-                        <h2 className="truncate text-2xl sm:text-3xl font-black text-gray-900 leading-none tracking-tighter uppercase">{collegeName}</h2>
-                        <p className="text-red-500 font-bold text-xs tracking-widest mt-1">AVAILABLE VENUES</p>
+                        <h2 className="truncate text-2xl sm:text-3xl font-black text-gray-900 leading-tight tracking-tighter uppercase">{collegeName}</h2>
+                        <p className="text-red-500 font-bold text-xs tracking-widest mt-1 whitespace-nowrap">AVAILABLE VENUES</p>
                     </div>
                     <span className="flex shrink-0 gap-2"><SettingsButton /><LogoutButton /></span>
                 </header>
 
                 {/* Venue Grid */}
-                <div className="flex-1 pr-2">
-                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="flex-1 min-w-0">
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                         <AnimatePresence>
                             {!isExiting && venues.map((venue, idx) => (
                                 <motion.button
@@ -142,7 +155,7 @@ export default function VenueSelection() {
                                     className="group relative flex flex-col bg-gray-50 rounded-[2rem] overflow-hidden border border-transparent hover:border-red-500 transition-all shadow-sm hover:shadow-xl"
                                 >
                                     {/* Venue Image */}
-                                    <div className="h-32 w-full overflow-hidden relative">
+                                    <div className="h-24 sm:h-32 w-full overflow-hidden relative">
                                         <img src={venue.img} alt={venue.name} onError={(e)=>{e.currentTarget.onerror=null;e.currentTarget.src='/Places/canteen.jpeg'}} className="w-full h-full object-top transition-transform duration-500 group-hover:scale-110" />
                                         <div className="absolute top-2 right-2 bg-white/90 backdrop-blur px-2 py-1 rounded-lg text-[10px] font-black text-gray-800">
                                             {venue.type}
@@ -150,8 +163,8 @@ export default function VenueSelection() {
                                     </div>
 
                                     {/* Venue Info */}
-                                    <div className="p-4 text-center">
-                                        <h3 className="font-black text-gray-900 text-sm leading-tight uppercase tracking-tight">
+                                    <div className="p-3 sm:p-4 text-center min-w-0">
+                                        <h3 className="font-black text-gray-900 text-xs sm:text-sm leading-tight uppercase tracking-tight break-words">
                                             {venue.name}
                                         </h3>
                                     </div>
