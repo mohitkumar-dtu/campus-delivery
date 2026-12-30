@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { getSession, isDemoSession } from "../../lib/auth";
+import { getSession } from "../../lib/auth";
 import { destinationFor, getProfile, isProfileComplete } from "../../lib/profile";
 
 // Every page except the login page needs a phone-verified session.
@@ -13,16 +13,13 @@ export default function AuthGuard({ children }) {
   // pathname is null during prerender; render children so the login
   // page HTML is complete, the effect below still guards on mount.
   const [allowed, setAllowed] = useState(pathname === "/" || pathname === null);
-  const [demo, setDemo] = useState(false);
 
   useEffect(() => {
     if (pathname === "/") {
       setAllowed(true);
-      setDemo(false);
       return;
     }
     const session = getSession();
-    setDemo(isDemoSession(session));
     if (!session) {
       setAllowed(false);
       router.replace("/");
@@ -58,14 +55,5 @@ export default function AuthGuard({ children }) {
       </div>
     );
   }
-  return (
-    <>
-      {children}
-      {demo && (
-        <div className="pointer-events-none fixed bottom-4 left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-full bg-gray-900 px-4 py-2 text-[11px] font-black uppercase italic tracking-tight text-yellow-400 shadow-2xl">
-          Demo mode — sample data, no real orders
-        </div>
-      )}
-    </>
-  );
+  return <>{children}</>;
 }

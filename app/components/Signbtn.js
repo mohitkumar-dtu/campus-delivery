@@ -36,8 +36,7 @@ function ensureListener() {
         const session = saveSession({ phone: data.phone, role })
         const profile = getProfile()
         const existingUser =
-          isProfileComplete(profile) && !profile.demo &&
-          profile.phone === session.phone
+          isProfileComplete(profile) && profile.phone === session.phone
         window.location.href = existingUser
           ? destinationFor(role, profile)
           : "/settings?setup=1"
