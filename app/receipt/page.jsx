@@ -14,7 +14,7 @@ export default function ReceiptPage(){
   advance('searching','assigned',8000,{captain:'Rohan S. (2nd yr, EE)'});
   advance('assigned','picking',16000);advance('picking','onway',26000);advance('onway','delivered',40000);
   return()=>timers.forEach(clearTimeout)},[order?.id]);
- if(!order)return <div className="min-h-screen bg-[#FFD54F] font-sans flex items-center justify-center p-6"><div className="bg-white rounded-[2.5rem] p-8 shadow-xl text-center"><h1 className="font-black text-3xl uppercase italic tracking-tighter">RECEIPT</h1><p className="text-red-500 font-bold text-xs tracking-widest mt-1">NO ORDER YET</p><button onClick={()=>router.push('/dtu')} className="mt-6 bg-red-600 text-white px-8 py-4 rounded-[1.8rem] font-black text-sm">ORDER KARO</button></div></div>;
+ if(!order)return <div className="min-h-screen bg-[#FFD54F] font-sans flex items-center justify-center p-6"><div className="bg-white rounded-[2.5rem] p-8 shadow-xl text-center"><h1 className="font-black text-3xl uppercase italic tracking-tighter">RECEIPT</h1><p className="text-red-500 font-bold text-xs tracking-widest mt-1">NO ORDER YET</p><button onClick={()=>router.push('/dtu')} className="mt-6 bg-red-600 text-white px-8 py-4 rounded-[1.8rem] font-black text-sm">PLACE AN ORDER</button></div></div>;
  const idx=STAGES.indexOf(order.status);
  return <div className="min-h-screen bg-[#FFD54F] font-sans">
   <header className="py-4 px-6 flex items-center justify-between sticky top-0 bg-[#FFD54F] z-30">
@@ -25,9 +25,9 @@ export default function ReceiptPage(){
     {order.status==='searching'&&<div className="w-16 h-16 rounded-full border-4 border-[#FFD54F] animate-ping mb-4"/>}
     <Bike className="text-[#FFD54F]" size={32}/>
     <h2 className="font-black text-2xl uppercase italic tracking-tighter mt-2">{LABEL[order.status]}</h2>
-    <p className="text-gray-300 text-sm mt-1">{order.captain?`Captain: ${order.captain}`:'Paas ke student captains ko request bheji gayi hai…'}</p>
+    <p className="text-gray-300 text-sm mt-1">{order.captain?`Captain: ${order.captain}`:'Request sent to student captains nearby…'}</p>
     <div className="mt-6 space-y-4">{STAGES.map((s,i)=><div key={s} className="flex items-center gap-3"><span className={`w-4 h-4 rounded-full ${i<=idx?'bg-[#FFD54F]':'bg-gray-600'}`}/><span className={i<=idx?'font-black uppercase text-sm':'text-gray-400 uppercase text-sm'}>{LABEL[s]}</span>{i<idx&&<CheckCircle2 size={16} className="text-[#FFD54F]"/>}</div>)}</div>
-    <button onClick={()=>router.push('/captain')} className="mt-6 bg-red-600 text-white px-6 py-3 rounded-[1.5rem] font-black text-xs tracking-tight">CAPTAIN SIDE DEKHO</button>
+    <button onClick={()=>router.push('/captain')} className="mt-6 bg-red-600 text-white px-6 py-3 rounded-[1.5rem] font-black text-xs tracking-tight">VIEW CAPTAIN SIDE</button>
    </motion.div>
    <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} className="bg-white rounded-[2.5rem] p-6 shadow-xl">
     <div className="flex items-center gap-2 mb-3 border-b pb-4 border-gray-100"><Receipt className="text-red-500" size={20}/><h2 className="font-black uppercase tracking-tight">Your Receipt</h2></div>
