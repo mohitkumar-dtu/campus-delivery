@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { ArrowRight, Bike, ShoppingBag } from "lucide-react"
 import HomeLoader from "./components/home-loader"
 import SignInButton from "./components/Signbtn"
+import { destinationFor, getProfile, isProfileComplete } from "../lib/profile"
 
 export default function Home() {
   const router = useRouter()
@@ -14,7 +15,14 @@ export default function Home() {
   const loginAs = (selectedRole) => {
     setRole(selectedRole)
     localStorage.setItem("cd_role", selectedRole)
-    router.push(selectedRole === "partner" ? "/captain" : "/home")
+    // First login only: save name, phone and college once in the profile.
+    // After that, login goes straight to the saved college / captain side.
+    const profile = getProfile()
+    router.push(
+      isProfileComplete(profile)
+        ? destinationFor(selectedRole, profile)
+        : "/settings?setup=1"
+    )
   }
 
   useEffect(() => {
@@ -134,7 +142,7 @@ export default function Home() {
           </div>
 
           <div className="flex justify-center">
-            <SignInButton destination={role === "partner" ? "/captain" : "/home"} role={role} />
+            <SignInButton role={role} />
           </div>
           <p className="text-center text-xs font-semibold text-gray-500">
             We will verify you with an OTP.
