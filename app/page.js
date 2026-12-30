@@ -23,6 +23,8 @@ export default function Home() {
       )
       return
     }
+    const wanted = new URLSearchParams(window.location.search).get("role")
+    if (wanted === "partner" || wanted === "customer") setRole(wanted)
     const timer = setTimeout(() => setLoading(false), 1100)
     return () => clearTimeout(timer)
   }, [])
@@ -30,7 +32,7 @@ export default function Home() {
   return (
   <>
   {loading && <HomeLoader />}
-  <div className="min-h-screen bg-gradient-to-br from-yellow-100 to-yellow-400 flex items-center justify-center px-4">
+  <div className="min-h-screen bg-gradient-to-br from-yellow-100 to-yellow-400 flex items-center justify-center px-3 py-4 sm:px-4 sm:py-6">
 
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -44,12 +46,12 @@ export default function Home() {
         initial={{ x: -40, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ delay: 0.2 }}
-        className="bg-gradient-to-br from-yellow-300 to-yellow-400 p-8 flex flex-col justify-center items-center text-center"
+        className="bg-gradient-to-br from-yellow-300 to-yellow-400 p-5 sm:p-8 flex flex-col justify-center items-center text-center"
       >
         <img
           src="/images/banner.png"
           alt="Campus Delivery"
-          className="w-64 lg:w-72 rounded-2xl shadow-lg"
+          className="w-48 max-w-full sm:w-64 lg:w-72 rounded-2xl shadow-lg"
         />
 
         <h1 className="mt-6 text-2xl lg:text-3xl font-extrabold text-gray-900">
@@ -70,7 +72,7 @@ export default function Home() {
         initial={{ x: 40, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ delay: 0.3 }}
-        className="p-8 flex flex-col justify-center"
+        className="p-4 sm:p-8 flex flex-col justify-center min-w-0"
       >
         <div className="space-y-5 max-w-sm mx-auto w-full">
           <div className="text-center">
@@ -89,9 +91,9 @@ export default function Home() {
               whileTap={{ scale: 0.98 }}
               onClick={() => setRole(role === "customer" ? null : "customer")}
               aria-expanded={role === "customer"}
-              className="w-full flex items-center gap-4 p-4 text-left"
+              className="w-full flex items-center gap-3 sm:gap-4 p-3 sm:p-4 text-left"
             >
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-yellow-400 text-gray-900">
+              <span className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-yellow-400 text-gray-900">
                 <ShoppingBag size={28} strokeWidth={2.5} />
               </span>
               <span className="min-w-0 flex-1">
@@ -120,9 +122,9 @@ export default function Home() {
               whileTap={{ scale: 0.98 }}
               onClick={() => setRole(role === "partner" ? null : "partner")}
               aria-expanded={role === "partner"}
-              className="w-full flex items-center gap-4 p-4 text-left"
+              className="w-full flex items-center gap-3 sm:gap-4 p-3 sm:p-4 text-left"
             >
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-red-600 text-white">
+              <span className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-red-600 text-white">
                 <Bike size={30} strokeWidth={2.5} />
               </span>
               <span className="min-w-0 flex-1">
