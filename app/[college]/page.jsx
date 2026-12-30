@@ -16,15 +16,17 @@ export default function VenueSelection() {
 
     if (params.college === "dtu") {
         venues = [
-            { id: 'canteen', name: 'CANTEEN', type: 'Canteen', img: '/places/canteen.jpeg' },
-            { id: 'bistro', name: 'BISTRO', type: 'Cafe', img: '/places/bistro.jpeg' },
-            { id: 'dominos', name: 'DOMINOS', type: 'Food Court', img: '/places/dominos.jpeg' },
-            { id: 'dazzledine', name: 'DAZZLEDINE', type: 'Canteen', img: '/places/dazzledine.jpeg' },
-            { id: 'hims', name: 'HIMS', type: 'Food Court', img: '/places/hims.jpeg' },
-            { id: 'deltech', name: 'DELTECH', type: 'Bakery', img: '/places/deltech.jpeg' },
-            { id: 'nescafe', name: 'NESCAFE', type: 'Coffee', img: '/places/nescafe.jpeg' },
-            { id: 'juice', name: 'JUICE CORNER', type: 'Drinks', img: '/places/juicecorner.jpeg' },
-            { id: 'reddy', name: 'REDDY', type: 'South Indian', img: '/places/reddy.jpeg' },
+            { id: 'canteen', name: 'CANTEEN', type: 'Canteen', img: '/Places/canteen.jpeg' },
+            { id: 'bistro', name: 'BISTRO', type: 'Cafe', img: '/Places/bistro.jpeg' },
+            { id: 'dominos', name: 'DOMINOS', type: 'Food Court', img: '/Places/dominos.jpeg' },
+            { id: 'dazzledine', name: 'DAZZLEDINE', type: 'Canteen', img: '/Places/dazzledine.jpeg' },
+            { id: 'hims', name: 'HIMS', type: 'Food Court', img: '/Places/hims.jpeg' },
+            { id: 'deltech', name: 'DELTECH', type: 'Bakery', img: '/Places/deltech.jpeg' },
+            { id: 'nescafe', name: 'NESCAFE', type: 'Coffee', img: '/Places/nescafe.jpeg' },
+            { id: 'juice', name: 'JUICE CORNER', type: 'Drinks', img: '/Places/juicecorner.jpeg' },
+            { id: 'reddy', name: 'REDDY', type: 'South Indian', img: '/Places/reddy.jpeg' },
+            { id: 'cholekulche', name: 'CHOLE KULCHE', type: 'Street Food', img: '/Places/cholekulche.jpeg' },
+            { id: 'rajsoin', name: 'RAJ SOIN', type: 'Canteen', img: '/Places/rajsoin.jpeg' },
         ]
     }
 
@@ -47,7 +49,7 @@ export default function VenueSelection() {
                 {/* College Image with Overlay */}
                 <div
                     className="absolute inset-0 opacity-60 bg-center transition-transform duration-[10s] hover:scale-110"
-                    style={{ backgroundImage: `url('/places/DTU-OAT.png')` }} 
+                    style={{ backgroundImage: `url('/Places/DTU-OAT.png')` }} 
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
 
@@ -59,7 +61,7 @@ export default function VenueSelection() {
                     >
                         <span className="bg-red-600 px-4 py-1 rounded-full text-xs font-black tracking-widest uppercase">Premium Campus</span>
                         <h1 className="text-7xl font-black italic mt-4 tracking-tighter">{collegeName}</h1>
-                        <p className="text-xl font-medium text-gray-300 mt-2">Pick a spot, we'll find you.</p>
+                        <p className="text-xl font-medium text-gray-300 mt-2">Pick a spot, we will find you.</p>
                     </motion.div>
                 </div>
 
@@ -134,7 +136,7 @@ export default function VenueSelection() {
                         <Info size={18} />
                     </div>
                     <p className="text-xs font-bold text-yellow-800 italic">
-                        "Meet delivery boy at the desired location."
+                        Meet delivery boy at the desired location.
                     </p>
                 </div>
             </motion.div>
