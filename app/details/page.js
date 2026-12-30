@@ -44,8 +44,10 @@ export default function DetailsPage() {
     })
   }
 
+  const dropValid = drop.trim().length >= 10 && /[A-Za-z]/.test(drop)
+
   const handleContinue = () => {
-    if (!drop.trim()) return
+    if (!dropValid) return
     localStorage.setItem(
       "delivery_details",
       JSON.stringify({ drop: drop.trim(), landmark: landmark.trim() })
@@ -124,12 +126,21 @@ export default function DetailsPage() {
           </div>
 
           <div className="space-y-4">
-            <input
-              value={drop}
-              onChange={(e) => setDrop(e.target.value)}
-              placeholder="Drop location — e.g. Hostel Block C, Room 214"
-              className={inputClass}
-            />
+            <div>
+              <input
+                value={drop}
+                onChange={(e) => setDrop(e.target.value)}
+                placeholder="Drop location — e.g. Hostel Block C, Room 214"
+                aria-invalid={drop.trim() !== "" && !dropValid}
+                className={inputClass}
+              />
+              {drop.trim() !== "" && !dropValid && (
+                <p className="mt-2 text-[11px] font-bold uppercase tracking-wide text-red-600">
+                  Please enter a fuller drop location (at least 10
+                  characters), e.g. Hostel Block C, Room 214.
+                </p>
+              )}
+            </div>
             <input
               value={landmark}
               onChange={(e) => setLandmark(e.target.value)}
@@ -150,7 +161,7 @@ export default function DetailsPage() {
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               onClick={handleContinue}
-              disabled={!drop.trim()}
+              disabled={!dropValid}
               className="w-[70%] mt-6 py-3 rounded-[2.5rem] bg-black text-white font-black text-lg shadow-2xl disabled:opacity-40"
             >
               CONTINUE →
