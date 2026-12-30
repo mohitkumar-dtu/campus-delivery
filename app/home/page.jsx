@@ -3,6 +3,7 @@ import { useRouter } from 'next/navigation';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { University, School, GraduationCap, MapPin, ArrowRight, Check } from 'lucide-react';
+import { BackButton, LogoutButton } from '../components/NavButtons';
 
 export default function SelectCollege() {
     const router = useRouter();
@@ -19,10 +20,7 @@ export default function SelectCollege() {
     const handleContinue = () => {
         if (selected) {
             const selectedCollege = colleges.find(c => c.id === selected);
-            setIsExiting(true);
-            setTimeout(() => {
-                router.push(`/${selectedCollege.name.toLowerCase()}`);
-            }, 800);
+            router.push(`/${selectedCollege.name.toLowerCase()}`);
         }
     };
 
@@ -62,6 +60,7 @@ export default function SelectCollege() {
                         exit={{ opacity: 0, y: -50, filter: "blur(10px)" }}
                         className="w-full max-w-3xl bg-white/90 backdrop-blur-xl rounded-[3rem] shadow-[0_40px_80px_rgba(0,0,0,0.15)] p-8 z-10 border border-white"
                     >
+                        <div className="flex items-center justify-between mb-6"><BackButton fallback="/" /><LogoutButton /></div>
                         <div className="text-center mb-10">
                             <span className="bg-orange-100 text-orange-600 px-4 py-1 rounded-full text-3xl font-black tracking-widest uppercase">
                                 SELECT COLLEGE
