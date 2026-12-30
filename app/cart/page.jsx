@@ -4,7 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, Wallet, Truck, Receipt, CheckCircle2, Plus, Minus, Info } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { BackButton, LogoutButton } from '../components/NavButtons';
+import { BackButton, LogoutButton, SettingsButton } from '../components/NavButtons';
+import { getProfile } from '../../lib/profile';
 
 export default function CheckoutPage() {
     const router = useRouter();
@@ -40,7 +41,8 @@ export default function CheckoutPage() {
 
     const placeOrder = (payment = {}) => {
         const details = JSON.parse(localStorage.getItem('delivery_details') || '{}');
-        const order = { id: 'CD' + Math.floor(1000 + Math.random()*9000), venue: localStorage.getItem('campus_venue') || 'CAMPUS CAFE', items: cartItems.map(i=>({name:i.name,qty:i.qty,price:i.price})), subtotal, fee: deliveryFee, total, customer: details.name || 'Student', drop: [details.address, details.landmark].filter(Boolean).join(', ') || 'Campus', status: 'searching', captain: null, at: new Date().toLocaleString(), paymentMethod: payment.method || paymentMethod, paymentStatus: payment.status || 'Paid', paymentId: payment.paymentId || null, razorpayOrderId: payment.razorpayOrderId || null };
+        const profile = getProfile() || {};
+        const order = { id: 'CD' + Math.floor(1000 + Math.random()*9000), venue: localStorage.getItem('campus_venue') || 'CAMPUS CAFE', items: cartItems.map(i=>({name:i.name,qty:i.qty,price:i.price})), subtotal, fee: deliveryFee, total, customer: profile.name || details.name || 'Student', phone: profile.phone || '', college: profile.collegeName || '', drop: [details.drop || details.address, details.landmark].filter(Boolean).join(', ') || 'Campus', status: 'searching', captain: null, at: new Date().toLocaleString(), paymentMethod: payment.method || paymentMethod, paymentStatus: payment.status || 'Paid', paymentId: payment.paymentId || null, razorpayOrderId: payment.razorpayOrderId || null };
         const orders = JSON.parse(localStorage.getItem('cd_orders') || '[]'); orders.push(order);
         localStorage.setItem('cd_orders', JSON.stringify(orders));
         localStorage.setItem('cd_active', order.id);
@@ -84,7 +86,7 @@ export default function CheckoutPage() {
             const loaded = await loadRazorpayScript();
             if (!loaded) throw new Error('Razorpay checkout could not load. Check your connection and try again.');
 
-            const details = JSON.parse(localStorage.getItem('delivery_details') || '{}');
+            const profile = getProfile() || {};
             const checkout = new window.Razorpay({
                 key: data.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_U8ND7pbc21ymQp',
                 amount: data.amount,
@@ -92,7 +94,7 @@ export default function CheckoutPage() {
                 name: 'Campus Delivery',
                 description: 'Campus food delivery order',
                 order_id: data.orderId,
-                prefill: { name: details.name || '' },
+                prefill: { name: profile.name || '', contact: profile.phone || '' },
                 theme: { color: '#FFD54F' },
                 modal: { ondismiss: () => setIsProcessing(false) },
                 handler: async (response) => {
@@ -128,7 +130,7 @@ export default function CheckoutPage() {
             <header className="py-4 px-6 flex items-center justify-between sticky top-0 bg-[#FFD54F] z-30">
                 <BackButton fallback="/details" />
                 <h1 className="font-black text-2xl uppercase text-[#774f14] italic tracking-tighter">CART & PAYMENT</h1>
-                <LogoutButton />
+                <span className="flex gap-2"><SettingsButton /><LogoutButton /></span>
             </header>
 
             <main className="px-4 grid grid-cols-1 md:grid-cols-2 space-y-2 gap-2">
