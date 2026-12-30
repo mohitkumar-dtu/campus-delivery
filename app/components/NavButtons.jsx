@@ -1,6 +1,7 @@
 "use client";
 import { ChevronLeft, LogOut, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { clearSession } from "../../lib/auth";
 
 // Deterministic back navigation: router.back() breaks on direct links,
 // refreshes and after login redirects (no in-app history), so every page
@@ -20,7 +21,8 @@ export function LogoutButton({ className = "" }) {
     try {
       // Keep cd_profile: name/phone/college are saved once at first login
       // and can be changed or removed in Settings.
-      ["cd_role", "campus_cart", "campus_total", "campus_venue", "campus_venue_id"].forEach((k) => localStorage.removeItem(k));
+      clearSession();
+      ["campus_cart", "campus_total", "campus_venue", "campus_venue_id"].forEach((k) => localStorage.removeItem(k));
       sessionStorage.clear();
     } catch {}
     router.replace("/");
