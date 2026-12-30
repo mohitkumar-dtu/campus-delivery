@@ -15,12 +15,7 @@ export default function DetailsPage() {
   const [landmark, setLandmark] = useState("")
 
   const handleContinue = () => {
-    // if (!name || !address) return
-
-    // localStorage.setItem(
-    //   "delivery_details",
-    //   JSON.stringify({ name, address, landmark })
-    // )
+    localStorage.setItem("delivery_details", JSON.stringify({ name: name||"Student", address: address||"Campus", landmark }))
 
     router.push("/cart")
   }
