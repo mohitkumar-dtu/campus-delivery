@@ -42,7 +42,7 @@ export default function VenueMenu() {
   const handleCheckout = () => {
     if (totalItems > 0) {
       localStorage.setItem('campus_cart', JSON.stringify(cartDetails));
-      localStorage.setItem('campus_total', totalPrice.toString());
+      localStorage.setItem('campus_total', totalPrice.toString()); localStorage.setItem('campus_venue', venue);
       router.push('/details');
     }
   };
