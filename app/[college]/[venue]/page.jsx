@@ -4,29 +4,22 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ShoppingBag, Plus, Minus, Star } from 'lucide-react';
 import { useParams, useRouter } from 'next/navigation';
+import { VENUE_MENUS } from '../../../lib/menus';
 
-const MENU_DATA = {
-  categories: ["Popular", "Main Course", "Snacks", "Drinks"],
-  items: [
-    { id: 1, name: "Paneer Butter Masala", price: 180, category: "Main Course", rating: 4.8, img: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=300" },
-    { id: 2, name: "Crispy Veg Burger", price: 99, category: "Popular", rating: 4.5, img: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=300" },
-    { id: 3, name: "Cold Coffee", price: 60, category: "Drinks", rating: 4.9, img: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=300" },
-    { id: 4, name: "French Fries", price: 80, category: "Snacks", rating: 4.2, img: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=300" },
-    { id: 5, name: "Masala Dosa", price: 120, category: "Popular", rating: 4.7, img: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=300" },
-  ]
-};
 
 export default function VenueMenu() {
   const params = useParams();
-  const venue = params.venue?.toUpperCase();
+  const menu = VENUE_MENUS[params.venue] || VENUE_MENUS.canteen;
+  const venue = menu.name;
+  const MENU_DATA = { categories: ['All', ...new Set(menu.items.map(i => i.category))], items: menu.items.map((i, x) => ({ ...i, id: `${params.venue}-${x}` })) };
   const router = useRouter();
-  const [activeCat, setActiveCat] = useState("Popular");
+  const [activeCat, setActiveCat] = useState("All");
   const [cart, setCart] = useState({}); // { itemId: quantity }
 
   // 1. PULL DATA LOGIC: Calculate detailed cart for the checkout page
   const { totalItems, totalPrice, cartDetails } = useMemo(() => {
     const details = Object.entries(cart).map(([id, qty]) => {
-      const item = MENU_DATA.items.find(i => i.id === parseInt(id));
+      const item = MENU_DATA.items.find(i => i.id === id);
       return { ...item, qty };
     });
 
@@ -58,7 +51,7 @@ export default function VenueMenu() {
     });
   };
 
-  const filteredItems = MENU_DATA.items.filter(item => item.category === activeCat);
+  const filteredItems = activeCat === 'All' ? MENU_DATA.items : MENU_DATA.items.filter(item => item.category === activeCat);
 
   return (
     <div className="min-h-screen bg-[#FFD54F] font-sans">
@@ -68,8 +61,8 @@ export default function VenueMenu() {
           <ChevronLeft size={24} />
         </button>
         <div className="text-center">
-          <h1 className="font-black text-3xl uppercase italic tracking-tighter">{venue}</h1>
-          <p className="text-[14px] font-bold text-red-600 tracking-widest uppercase">Menu Selection</p>
+          <h1 className="font-black text-3xl uppercase italic tracking-tighter text-gray-900">{venue}</h1>
+          <p className="text-[14px] font-bold text-red-600 tracking-widest uppercase">{menu.tagline}</p>
         </div>
         <div className="w-12" />
       </header>
@@ -102,14 +95,14 @@ export default function VenueMenu() {
                 exit={{ opacity: 0, scale: 0.95 }}
                 className="flex items-center gap-4 bg-gray-50 p-4 rounded-[2rem] border border-transparent hover:border-yellow-200 transition-all"
               >
-                <img src={item.img} alt={item.name} className="w-24 h-24 rounded-2xl object-cover shadow-md" />
+                <img src={item.img} alt={item.name} onError={(e)=>{e.currentTarget.src='/Places/canteen.jpeg'}} className="w-24 h-24 rounded-2xl object-cover shadow-md" />
                 <div className="flex-1">
                   <div className="flex items-center gap-1 text-yellow-500 mb-1">
                     <Star size={12} fill="currentColor" />
                     <span className="text-[10px] font-bold">{item.rating}</span>
                   </div>
                   <h3 className="font-black text-gray-900 leading-tight uppercase text-sm mb-1">{item.name}</h3>
-                  <p className="font-bold text-red-600 text-lg">₹{item.price}</p>
+                  <p className="text-xs text-gray-500 mb-1">{item.desc}</p><p className="font-bold text-red-600 text-lg">₹{item.price}</p>
                 </div>
 
                 {/* QUANTITY CONTROLS */}
