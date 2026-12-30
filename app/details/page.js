@@ -5,7 +5,8 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { ChevronLeft, User, MapPin, Info } from "lucide-react"
 import { useRouter } from "next/navigation"
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { BackButton, LogoutButton } from "../components/NavButtons"
 
 export default function DetailsPage() {
   const router = useRouter()
@@ -13,6 +14,8 @@ export default function DetailsPage() {
   const [name, setName] = useState("")
   const [address, setAddress] = useState("")
   const [landmark, setLandmark] = useState("")
+  const [backTo, setBackTo] = useState("/home")
+  useEffect(()=>{const c=localStorage.getItem("campus_college"),v=localStorage.getItem("campus_venue_id"); if(c&&v) setBackTo(`/${c}/${v}`)},[])
 
   const handleContinue = () => {
     localStorage.setItem("delivery_details", JSON.stringify({ name: name||"Student", address: address||"Campus", landmark }))
@@ -24,16 +27,11 @@ export default function DetailsPage() {
     <div className="min-h-screen bg-[#FFD54F] font-sans">
       {/* HEADER */}
       <header className="py-4 px-6 flex items-center justify-between sticky top-0 bg-[#FFD54F] z-30">
-        <button
-          onClick={() => router.back()}
-          className="bg-white text-black p-3 rounded-2xl shadow-lg"
-        >
-          <ChevronLeft size={24} />
-        </button>
+<BackButton fallback={backTo} />
         <h1 className="font-black text-2xl uppercase text-[#774f14] italic tracking-tighter">
           DELIVERY DETAILS
         </h1>
-        <div className="w-12" />
+        <LogoutButton />
       </header>
 
       {/* FORM */}
