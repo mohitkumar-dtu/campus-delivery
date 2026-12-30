@@ -12,7 +12,35 @@ export default function VenueSelection() {
 
     const [isExiting, setIsExiting] = useState(false);
 
-    let venues = []
+    const COLLEGE_VENUES = {
+        igdtuw: [
+            { id: 'ig-canteen', name: 'MAIN CANTEEN', type: 'Canteen', img: '/Places/canteen.jpeg' },
+            { id: 'ig-nescafe', name: 'NESCAFE', type: 'Coffee', img: '/Places/nescafe.jpeg' },
+            { id: 'ig-juice', name: 'JUICE CORNER', type: 'Drinks', img: '/Places/juicecorner.jpeg' },
+            { id: 'ig-amul', name: 'AMUL PARLOUR', type: 'Dairy', img: '/Places/deltech.jpeg' },
+            { id: 'ig-maggi', name: 'MAGGI POINT', type: 'Snacks', img: '/Places/bistro.jpeg' },
+            { id: 'ig-south', name: 'SOUTH INDIAN STALL', type: 'South Indian', img: '/Places/reddy.jpeg' },
+        ],
+        iiitd: [
+            { id: 'iiit-canteen', name: 'MAIN CANTEEN', type: 'Canteen', img: '/Places/canteen.jpeg' },
+            { id: 'iiit-cafe', name: 'CAMPUS CAFE', type: 'Cafe', img: '/Places/bistro.jpeg' },
+            { id: 'iiit-nescafe', name: 'NESCAFE', type: 'Coffee', img: '/Places/nescafe.jpeg' },
+            { id: 'iiit-juice', name: 'JUICE CORNER', type: 'Drinks', img: '/Places/juicecorner.jpeg' },
+            { id: 'iiit-bakery', name: 'BAKERY', type: 'Bakery', img: '/Places/deltech.jpeg' },
+            { id: 'iiit-chinese', name: 'CHINESE STALL', type: 'Chinese', img: '/Places/dazzledine.jpeg' },
+        ],
+        nsut: [
+            { id: 'nsut-canteen', name: 'MAIN CANTEEN', type: 'Canteen', img: '/Places/canteen.jpeg' },
+            { id: 'nsut-nescafe', name: 'NESCAFE', type: 'Coffee', img: '/Places/nescafe.jpeg' },
+            { id: 'nsut-juice', name: 'JUICE CORNER', type: 'Drinks', img: '/Places/juicecorner.jpeg' },
+            { id: 'nsut-foodcourt', name: 'FOOD COURT', type: 'Food Court', img: '/Places/hims.jpeg' },
+            { id: 'nsut-chole', name: 'CHOLE KULCHE', type: 'Street Food', img: '/Places/cholekulche.jpeg' },
+            { id: 'nsut-bakery', name: 'BAKERY', type: 'Bakery', img: '/Places/deltech.jpeg' },
+        ],
+    };
+    COLLEGE_VENUES.iiit = COLLEGE_VENUES.iiitd;
+
+    let venues = COLLEGE_VENUES[params.college] || []
 
     if (params.college === "dtu") {
         venues = [
@@ -136,7 +164,7 @@ export default function VenueSelection() {
                         <Info size={18} />
                     </div>
                     <p className="text-xs font-bold text-yellow-800 italic">
-                        Meet delivery boy at the desired location.
+                        Meet the delivery captain at the desired location.
                     </p>
                 </div>
             </motion.div>
